@@ -24,17 +24,17 @@
       --bg-surface: #0f1118;
       --bg-card: rgba(20, 24, 36, 0.7);
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(255, 158, 0, 0.4);
-      --primary: #ff9e00;
-      --accent-purple: #ff7a00;
-      --accent-amber: #ff9e00;
+      --border-hover: rgba(255, 70, 85, 0.4);
+      --primary: #FF4655;
+      --accent-purple: #d92638;
+      --accent-amber: #FF4655;
       --accent-emerald: #10b981;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
-      --glow-orange: rgba(255, 158, 0, 0.35);
-      --glow-cyan: rgba(255, 120, 0, 0.25);
-      --glow-purple: rgba(255, 80, 0, 0.25);
+      --glow-orange: rgba(255, 70, 85, 0.35);
+      --glow-cyan: rgba(255, 70, 85, 0.25);
+      --glow-purple: rgba(255, 70, 85, 0.25);
 
       /* Dynamic Typography Tokens */
       --font-heading: 'Outfit', sans-serif;
@@ -108,21 +108,21 @@
       left: 15%;
       width: 500px;
       height: 500px;
-      background: radial-gradient(circle, rgba(255, 158, 0, 0.16) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 70, 85, 0.16) 0%, transparent 70%);
     }
     .glow-indigo {
       top: 50px;
       right: 10%;
       width: 550px;
       height: 550px;
-      background: radial-gradient(circle, rgba(255, 110, 0, 0.15) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 70, 85, 0.15) 0%, transparent 70%);
     }
     .glow-cyan {
       bottom: 20%;
       left: 30%;
       width: 600px;
       height: 600px;
-      background: radial-gradient(circle, rgba(255, 158, 0, 0.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 70, 85, 0.12) 0%, transparent 70%);
     }
 
     /* Header / Navbar */
@@ -193,8 +193,8 @@
       letter-spacing: 0.3px;
       padding: 0.15rem 0.55rem;
       border-radius: 6px;
-      background: rgba(255, 158, 0, 0.12);
-      border: 1px solid rgba(255, 158, 0, 0.3);
+      background: rgba(255, 70, 85, 0.12);
+      border: 1px solid rgba(255, 70, 85, 0.3);
       color: var(--accent-amber);
       font-weight: 600;
       white-space: nowrap;
@@ -223,7 +223,7 @@
       transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
-      gap: 2rem;
+      gap: 1.55rem;
     }
     nav a {
       color: var(--text-muted);
@@ -262,12 +262,12 @@
       gap: 0.5rem;
       padding: 0.65rem 1.4rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, #ff9e00 0%, #ff6b00 100%);
-      color: #000;
+      background: linear-gradient(135deg, #FF4655 0%, #d92638 100%);
+      color: #ffffff;
       font-weight: 700;
       font-size: 0.9rem;
       text-decoration: none;
-      box-shadow: 0 0 20px rgba(255, 158, 0, 0.4);
+      box-shadow: 0 0 20px rgba(255, 70, 85, 0.4);
       transition: transform 0.25s, box-shadow 0.25s;
       white-space: nowrap;
       flex-shrink: 0;
@@ -277,7 +277,7 @@
     }
     .btn-collaborate:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 30px rgba(255, 158, 0, 0.65);
+      box-shadow: 0 0 30px rgba(255, 70, 85, 0.65);
     }
 
     /* Main Container */
@@ -320,10 +320,10 @@
       text-shadow: 0 0 35px rgba(255, 255, 255, 0.25);
     }
     .hero-title .title-life {
-      background: linear-gradient(120deg, #ffc000 0%, #ff9e00 35%, #ff6b00 70%, #ff4500 100%);
+      background: linear-gradient(120deg, #ff7a85 0%, #FF4655 35%, #d92638 70%, #c81e30 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 50px rgba(255, 110, 0, 0.5);
+      text-shadow: 0 0 50px rgba(255, 70, 85, 0.5);
     }
 
     /* Decorative Orange Fluted Acoustic Visualizer (Hero Accents - Borderless & Breathing) */
@@ -392,7 +392,7 @@
       content: '';
       position: absolute;
       inset: 15% 5%;
-      background: radial-gradient(ellipse at center, rgba(255, 140, 0, 0.38) 0%, transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(255, 70, 85, 0.38) 0%, transparent 70%);
       filter: blur(22px);
       z-index: 0;
     }
@@ -403,13 +403,13 @@
       border-radius: 999px;
       background: linear-gradient(
         180deg,
-        rgba(255, 110, 0, 0.05) 0%,
-        rgba(255, 140, 0, 0.6) 20%,
+        rgba(255, 70, 85, 0.05) 0%,
+        rgba(255, 70, 85, 0.6) 20%,
         rgba(255, 215, 95, 0.98) 50%,
-        rgba(255, 130, 0, 0.6) 80%,
-        rgba(255, 80, 0, 0.05) 100%
+        rgba(255, 70, 85, 0.6) 80%,
+        rgba(255, 70, 85, 0.05) 100%
       );
-      box-shadow: 0 0 8px rgba(255, 140, 0, 0.4);
+      box-shadow: 0 0 8px rgba(255, 70, 85, 0.4);
       position: relative;
       z-index: 1;
     }
@@ -487,17 +487,17 @@
       gap: 0.6rem;
       padding: 0.85rem 1.9rem;
       border-radius: 999px;
-      background: linear-gradient(135deg, #ff9e00, #ff6b00);
-      color: #050508;
+      background: linear-gradient(135deg, #FF4655, #d92638);
+      color: #ffffff;
       font-weight: 800;
       font-size: 1rem;
       text-decoration: none;
-      box-shadow: 0 0 25px rgba(255, 158, 0, 0.5);
+      box-shadow: 0 0 25px rgba(255, 70, 85, 0.5);
       transition: all 0.25s;
     }
     .btn-play-reel:hover {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 0 35px rgba(255, 158, 0, 0.8);
+      box-shadow: 0 0 35px rgba(255, 70, 85, 0.8);
     }
     .btn-play-reel svg {
       width: 18px;
@@ -543,10 +543,10 @@
       font-family: 'Space Grotesk', monospace;
       font-size: 0.9rem;
       color: var(--accent-amber);
-      background: rgba(255, 158, 0, 0.08);
+      background: rgba(255, 70, 85, 0.08);
       padding: 0.3rem 0.7rem;
       border-radius: 6px;
-      border: 1px solid rgba(255, 158, 0, 0.2);
+      border: 1px solid rgba(255, 70, 85, 0.2);
       display: flex;
       align-items: center;
       gap: 0.4rem;
@@ -585,11 +585,11 @@
       overflow: hidden;
     }
     .clip-v1 {
-      background: linear-gradient(90deg, #ff9e00 0%, #ff6b00 45%, #ffb703 100%);
+      background: linear-gradient(90deg, #FF4655 0%, #d92638 45%, #ff7a85 100%);
       opacity: 0.85;
     }
     .clip-v2 {
-      background: linear-gradient(90deg, #ff6b00 0%, #ff9e00 50%, #ffc107 100%);
+      background: linear-gradient(90deg, #d92638 0%, #FF4655 50%, #ff7a85 100%);
       opacity: 0.8;
     }
     .audio-meter {
@@ -627,10 +627,10 @@
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--accent-amber);
-      background: rgba(255, 158, 0, 0.1);
+      background: rgba(255, 70, 85, 0.1);
       padding: 0.3rem 0.9rem;
       border-radius: 999px;
-      border: 1px solid rgba(255, 158, 0, 0.25);
+      border: 1px solid rgba(255, 70, 85, 0.25);
       margin-bottom: 0.8rem;
     }
     .section-head h2 {
@@ -722,7 +722,7 @@
       color: #000;
       border-color: var(--accent-amber);
       transform: scale(1.08);
-      box-shadow: 0 0 15px rgba(255, 158, 0, 0.4);
+      box-shadow: 0 0 15px rgba(255, 70, 85, 0.4);
     }
 
     /* Carousel Track Wrapper */
@@ -747,7 +747,7 @@
     .before-after-section {
       padding: 6.5rem 7% 5rem;
       position: relative;
-      background: radial-gradient(circle at 50% 15%, rgba(255, 158, 0, 0.06), transparent 70%);
+      background: radial-gradient(circle at 50% 15%, rgba(255, 70, 85, 0.06), transparent 70%);
       border-bottom: 1px solid var(--border);
     }
     .ba-player-container {
@@ -758,7 +758,7 @@
     .ba-ambient-glow {
       position: absolute;
       inset: 10% 8%;
-      background: radial-gradient(circle, rgba(255, 158, 0, 0.28) 0%, rgba(255, 100, 0, 0.12) 50%, transparent 75%);
+      background: radial-gradient(circle, rgba(255, 70, 85, 0.28) 0%, rgba(255, 70, 85, 0.12) 50%, transparent 75%);
       filter: blur(80px);
       z-index: 0;
       pointer-events: none;
@@ -772,15 +772,15 @@
       position: relative;
       z-index: 1;
       background: var(--bg-surface);
-      border: 1px solid rgba(255, 158, 0, 0.35);
+      border: 1px solid rgba(255, 70, 85, 0.35);
       border-radius: 22px;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(255, 158, 0, 0.18);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 35px rgba(255, 70, 85, 0.18);
       overflow: hidden;
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .ba-player-window:hover {
-      border-color: rgba(255, 158, 0, 0.55);
-      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.9), 0 0 45px rgba(255, 158, 0, 0.28);
+      border-color: rgba(255, 70, 85, 0.55);
+      box-shadow: 0 30px 85px rgba(0, 0, 0, 0.9), 0 0 45px rgba(255, 70, 85, 0.28);
     }
     .ba-window-header {
       display: flex;
@@ -817,8 +817,8 @@
       font-size: 0.72rem;
       padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      background: rgba(255, 158, 0, 0.12);
-      border: 1px solid rgba(255, 158, 0, 0.3);
+      background: rgba(255, 70, 85, 0.12);
+      border: 1px solid rgba(255, 70, 85, 0.3);
       color: var(--accent-amber);
       font-weight: 700;
     }
@@ -880,8 +880,8 @@
       width: 70px;
       height: 70px;
       border-radius: 50%;
-      background: rgba(255, 158, 0, 0.9);
-      color: #000;
+      background: rgba(255, 70, 85, 0.9);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -889,7 +889,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.25s ease;
-      box-shadow: 0 0 30px rgba(255, 158, 0, 0.6);
+      box-shadow: 0 0 30px rgba(255, 70, 85, 0.6);
       z-index: 4;
     }
     .ba-video-frame.is-paused .ba-center-play {
@@ -912,7 +912,7 @@
     }
     .ba-card-item:hover {
       transform: translateY(-4px);
-      border-color: rgba(255, 158, 0, 0.4);
+      border-color: rgba(255, 70, 85, 0.4);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
     .ba-card-icon {
@@ -1080,7 +1080,7 @@
       background: var(--accent-amber) !important;
       color: #000 !important;
       border-color: var(--accent-amber) !important;
-      box-shadow: 0 0 16px rgba(255, 158, 0, 0.5) !important;
+      box-shadow: 0 0 16px rgba(255, 70, 85, 0.5) !important;
     }
 
     /* Floating Home / Back to Top Button (Aligned directly beneath "Let's collaborate" at right: 7%) */
@@ -1093,7 +1093,7 @@
       height: 48px;
       border-radius: 50%;
       background: rgba(14, 16, 23, 0.88);
-      border: 1px solid rgba(255, 158, 0, 0.45);
+      border: 1px solid rgba(255, 70, 85, 0.45);
       color: var(--accent-amber);
       display: flex;
       align-items: center;
@@ -1101,7 +1101,7 @@
       cursor: pointer;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 158, 0, 0.25);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 70, 85, 0.25);
       opacity: 0;
       pointer-events: none;
       transform: translateY(22px) scale(0.9);
@@ -1119,15 +1119,15 @@
       animation: floatGlowPulse 3s infinite ease-in-out;
     }
     @keyframes floatGlowPulse {
-      0%, 100% { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 158, 0, 0.25); }
-      50% { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 158, 0, 0.5); }
+      0%, 100% { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 16px rgba(255, 70, 85, 0.25); }
+      50% { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 70, 85, 0.5); }
     }
     .floating-home-btn:hover {
       background: var(--accent-amber);
       color: #000;
       border-color: var(--accent-amber);
       transform: translateY(-4px) scale(1.08);
-      box-shadow: 0 10px 30px rgba(255, 158, 0, 0.55), 0 0 25px rgba(255, 158, 0, 0.45);
+      box-shadow: 0 10px 30px rgba(255, 70, 85, 0.55), 0 0 25px rgba(255, 70, 85, 0.45);
       animation: none;
     }
     .floating-home-btn svg {
@@ -1156,19 +1156,19 @@
       width: 65px;
       height: 65px;
       border-radius: 50%;
-      background: rgba(255, 158, 0, 0.9);
-      color: #000;
+      background: rgba(255, 70, 85, 0.9);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       font-size: 1.5rem;
-      box-shadow: 0 0 25px rgba(255, 158, 0, 0.6);
+      box-shadow: 0 0 25px rgba(255, 70, 85, 0.6);
       transition: transform 0.2s, background 0.2s;
     }
     .center-play-trigger:hover {
       transform: scale(1.12);
-      background: #ffb703;
+      background: #ff7a85;
     }
 
     .bottom-timeline-scrub {
@@ -1266,7 +1266,7 @@
       bottom: 20px;
       left: 28px;
       width: 2px;
-      background: linear-gradient(180deg, var(--accent-amber) 0%, rgba(255, 158, 0, 0.4) 50%, rgba(255, 255, 255, 0.05) 100%);
+      background: linear-gradient(180deg, var(--accent-amber) 0%, rgba(255, 70, 85, 0.4) 50%, rgba(255, 255, 255, 0.05) 100%);
     }
 
     .exp-card {
@@ -1282,7 +1282,7 @@
     }
     .exp-card:hover {
       transform: translateX(6px);
-      border-color: rgba(255, 158, 0, 0.4);
+      border-color: rgba(255, 70, 85, 0.4);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
     .exp-icon-box {
@@ -1397,13 +1397,13 @@
     }
     .software-card:hover {
       transform: translateY(-8px) scale(1.02);
-      border-color: rgba(255, 165, 0, 0.55);
-      border-bottom: 2px solid #ff9e00;
+      border-color: rgba(255, 70, 85, 0.55);
+      border-bottom: 2px solid #FF4655;
       /* Downward 3D orange drop shadow blooms smoothly on the hovered card */
       box-shadow:
         0 16px 30px rgba(0, 0, 0, 0.75),
-        0 24px 45px -4px rgba(255, 140, 0, 0.35),
-        0 38px 68px -8px rgba(255, 100, 0, 0.18),
+        0 24px 45px -4px rgba(255, 70, 85, 0.35),
+        0 38px 68px -8px rgba(255, 70, 85, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
 
@@ -1424,7 +1424,7 @@
     }
     .software-card:hover .software-logo-badge {
       transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65), 0 14px 24px -3px rgba(255, 120, 0, 0.35);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.65), 0 14px 24px -3px rgba(255, 70, 85, 0.35);
     }
     .badge-ae {
       background: linear-gradient(135deg, #1b0a33, #351368);
@@ -1437,14 +1437,14 @@
       color: #ea77ff;
     }
     .badge-c4d {
-      background: linear-gradient(135deg, #2a1400, #592e00);
-      border: 2px solid #ff9e00;
-      color: #ff9e00;
+      background: linear-gradient(135deg, #2a0a0f, #5e131e);
+      border: 2px solid #FF4655;
+      color: #FF4655;
     }
     .badge-blender {
-      background: linear-gradient(135deg, #331f05, #7a4608);
-      border: 2px solid #ff9e00;
-      color: #ff9e00;
+      background: linear-gradient(135deg, #2e0a10, #6b1421);
+      border: 2px solid #FF4655;
+      color: #FF4655;
     }
     .badge-davinci {
       background: linear-gradient(135deg, #092e20, #146b49);
@@ -1484,8 +1484,8 @@
       transition: all 0.25s;
     }
     .discipline-tag:hover {
-      background: rgba(255, 158, 0, 0.1);
-      border-color: rgba(255, 158, 0, 0.4);
+      background: rgba(255, 70, 85, 0.1);
+      border-color: rgba(255, 70, 85, 0.4);
       color: var(--accent-amber);
       transform: translateY(-2px);
     }
@@ -1500,12 +1500,12 @@
       max-width: 820px;
       margin: 0 auto;
       background: linear-gradient(145deg, rgba(20, 24, 36, 0.9), rgba(12, 14, 22, 0.95));
-      border: 1px solid rgba(255, 158, 0, 0.25);
+      border: 1px solid rgba(255, 70, 85, 0.25);
       border-radius: 24px;
       padding: 3.5rem 2.5rem;
       text-align: center;
       position: relative;
-      box-shadow: 0 0 50px rgba(255, 158, 0, 0.15);
+      box-shadow: 0 0 50px rgba(255, 70, 85, 0.15);
       backdrop-filter: blur(20px);
     }
     .contact-card-main h2 {
@@ -1516,7 +1516,7 @@
       color: #fff;
     }
     .contact-card-main h2 span {
-      background: linear-gradient(90deg, #ffc000, #ff6b00);
+      background: linear-gradient(90deg, #ff7a85, #d92638);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -1546,13 +1546,13 @@
       transition: all 0.25s;
     }
     .link-email {
-      background: linear-gradient(135deg, #ff9e00, #ff6b00);
+      background: linear-gradient(135deg, #FF4655, #d92638);
       color: #000;
-      box-shadow: 0 0 25px rgba(255, 158, 0, 0.4);
+      box-shadow: 0 0 25px rgba(255, 70, 85, 0.4);
     }
     .link-email:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 35px rgba(255, 158, 0, 0.7);
+      box-shadow: 0 0 35px rgba(255, 70, 85, 0.7);
     }
     .link-linkedin {
       background: rgba(0, 119, 181, 0.15);
@@ -2017,7 +2017,7 @@
     /* Interactive hover states when in-view */
     .exp-card.reveal.in-view:hover {
       transform: translate3d(6px, -3px, 0) !important;
-      border-color: rgba(255, 158, 0, 0.45);
+      border-color: rgba(255, 70, 85, 0.45);
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
     }
     .software-card.reveal.in-view {
@@ -2027,17 +2027,17 @@
     }
     .software-card.reveal.in-view:hover {
       transform: translate3d(0, -8px, 0) scale(1.02) !important;
-      border-color: rgba(255, 165, 0, 0.55) !important;
-      border-bottom: 2px solid #ff9e00 !important;
+      border-color: rgba(255, 70, 85, 0.55) !important;
+      border-bottom: 2px solid #FF4655 !important;
       box-shadow:
         0 16px 30px rgba(0, 0, 0, 0.75),
-        0 24px 45px -4px rgba(255, 140, 0, 0.35),
-        0 38px 68px -8px rgba(255, 100, 0, 0.18),
+        0 24px 45px -4px rgba(255, 70, 85, 0.35),
+        0 38px 68px -8px rgba(255, 70, 85, 0.18),
         inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
     }
     .discipline-tag.reveal.in-view:hover {
       transform: translate3d(0, -3px, 0) !important;
-      border-color: rgba(255, 158, 0, 0.45);
+      border-color: rgba(255, 70, 85, 0.45);
       color: #fff;
     }
     .contact-pill-link.reveal.in-view:hover {
@@ -2095,10 +2095,10 @@
       padding: 0.75rem 1.4rem;
       border-radius: 999px;
       background: rgba(15, 17, 24, 0.88);
-      border: 1px solid rgba(255, 158, 0, 0.35);
+      border: 1px solid rgba(255, 70, 85, 0.35);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 0 35px rgba(255, 158, 0, 0.25);
+      box-shadow: 0 0 35px rgba(255, 70, 85, 0.25);
       z-index: 30;
       color: #f8fafc;
       font-size: 0.85rem;
@@ -2118,8 +2118,8 @@
     .cue-spinner {
       width: 17px;
       height: 17px;
-      border: 2px solid rgba(255, 158, 0, 0.2);
-      border-top-color: #ff9e00;
+      border: 2px solid rgba(255, 70, 85, 0.2);
+      border-top-color: #FF4655;
       border-radius: 50%;
       animation: cueSpin 0.75s linear infinite;
     }
@@ -2210,8 +2210,8 @@
       gap: 0.55rem;
       padding: 0.35rem 0.95rem;
       border-radius: 999px;
-      background: rgba(255, 158, 0, 0.1);
-      border: 1px solid rgba(255, 158, 0, 0.28);
+      background: rgba(255, 70, 85, 0.1);
+      border: 1px solid rgba(255, 70, 85, 0.28);
       color: var(--accent-amber);
       font-size: 0.76rem;
       font-weight: 700;
@@ -2292,7 +2292,7 @@
       transform: translate(-50%, -50%);
       width: 360px;
       height: 480px;
-      background: radial-gradient(circle, rgba(255, 140, 0, 0.38) 0%, rgba(255, 80, 0, 0.16) 50%, transparent 75%);
+      background: radial-gradient(circle, rgba(255, 70, 85, 0.38) 0%, rgba(255, 70, 85, 0.16) 50%, transparent 75%);
       filter: blur(60px);
       border-radius: 50%;
       pointer-events: none;
@@ -2345,7 +2345,7 @@
       background: #090a10;
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85),
-                  0 0 35px rgba(255, 140, 0, 0.15);
+                  0 0 35px rgba(255, 70, 85, 0.15);
       transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
@@ -2356,7 +2356,7 @@
       inset: 0;
       border-radius: 26px;
       padding: 1px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 158, 0, 0.32) 30%, transparent 60%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 70, 85, 0.32) 30%, transparent 60%);
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -2402,7 +2402,7 @@
       color: #000;
       border-color: var(--accent-amber);
       transform: scale(1.08);
-      box-shadow: 0 0 16px rgba(255, 158, 0, 0.6);
+      box-shadow: 0 0 16px rgba(255, 70, 85, 0.6);
     }
     .hero-sound-btn svg {
       width: 15px;
@@ -2472,7 +2472,7 @@
     .saas-timeline-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #ff9e00, #ff5500);
+      background: linear-gradient(90deg, #FF4655, #e02438);
       transition: width 0.1s linear;
     }
 
@@ -2500,9 +2500,9 @@
       opacity: 0;
     }
     .saas-card.is-active .saas-card-inner {
-      border-color: rgba(255, 158, 0, 0.45);
+      border-color: rgba(255, 70, 85, 0.45);
       box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.9),
-                  0 0 45px rgba(255, 158, 0, 0.3);
+                  0 0 45px rgba(255, 70, 85, 0.3);
     }
 
     .saas-card.is-right {
@@ -2556,11 +2556,11 @@
       transition: all 0.25s;
     }
     .saas-arrow-btn:hover {
-      background: rgba(255, 158, 0, 0.18);
-      border-color: rgba(255, 158, 0, 0.6);
+      background: rgba(255, 70, 85, 0.18);
+      border-color: rgba(255, 70, 85, 0.6);
       color: var(--accent-amber);
       transform: scale(1.1);
-      box-shadow: 0 0 25px rgba(255, 158, 0, 0.4);
+      box-shadow: 0 0 25px rgba(255, 70, 85, 0.4);
     }
     .saas-arrow-btn {
       position: relative;
@@ -2598,8 +2598,8 @@
     }
     .saas-dot.active {
       width: 24px;
-      background: linear-gradient(90deg, #ff9e00, #ff6b00);
-      box-shadow: 0 0 10px rgba(255, 158, 0, 0.6);
+      background: linear-gradient(90deg, #FF4655, #d92638);
+      box-shadow: 0 0 10px rgba(255, 70, 85, 0.6);
     }
 
     /* Responsive adjustments */
@@ -2743,8 +2743,8 @@
 
     /* DYNAMIC CURSOR CSS VARIABLES & STYLES */
     :root {
-      --cursor-primary: #ff9e00;
-      --cursor-ring-color: rgba(255, 158, 0, 0.45);
+      --cursor-primary: #FF4655;
+      --cursor-ring-color: rgba(255, 70, 85, 0.45);
       --cursor-dot-size: 6px;
       --cursor-ring-size: 36px;
       --cursor-ring-border: 1.5px;
@@ -2776,13 +2776,13 @@
       width: var(--cursor-dot-size, 6px);
       height: var(--cursor-dot-size, 6px);
       border-radius: 50%;
-      background: var(--cursor-primary, #ff9e00);
-      box-shadow: 0 0 10px var(--cursor-primary, #ff9e00), 0 0 3px #ffffff;
+      background: var(--cursor-primary, #FF4655);
+      box-shadow: 0 0 10px var(--cursor-primary, #FF4655), 0 0 3px #ffffff;
       transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s, width 0.22s, height 0.22s;
     }
     .custom-cursor-pointer.is-hovering .cursor-center-dot {
       transform: scale(1.35);
-      box-shadow: 0 0 16px var(--cursor-primary, #ff9e00), 0 0 6px #ffffff;
+      box-shadow: 0 0 16px var(--cursor-primary, #FF4655), 0 0 6px #ffffff;
     }
 
     /* Variant: Crosshair Reticle */
@@ -2799,13 +2799,13 @@
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: var(--cursor-primary, #ff9e00);
-      box-shadow: 0 0 8px var(--cursor-primary, #ff9e00);
+      background: var(--cursor-primary, #FF4655);
+      box-shadow: 0 0 8px var(--cursor-primary, #FF4655);
     }
     .crosshair-line {
       position: absolute;
-      background: var(--cursor-primary, #ff9e00);
-      box-shadow: 0 0 6px var(--cursor-primary, #ff9e00);
+      background: var(--cursor-primary, #FF4655);
+      box-shadow: 0 0 6px var(--cursor-primary, #FF4655);
     }
     .line-v-top { top: 0; left: 12px; width: 2px; height: 7px; }
     .line-v-bot { bottom: 0; left: 12px; width: 2px; height: 7px; }
@@ -2817,7 +2817,7 @@
       position: absolute;
       width: 8px;
       height: 8px;
-      border-color: var(--cursor-primary, #ff9e00);
+      border-color: var(--cursor-primary, #FF4655);
       border-style: solid;
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -2835,14 +2835,14 @@
       max-width: 32px;
       max-height: 32px;
       object-fit: contain;
-      filter: drop-shadow(0 0 8px var(--cursor-primary, #ff9e00));
+      filter: drop-shadow(0 0 8px var(--cursor-primary, #FF4655));
     }
 
     /* Style Customization for Follower */
     body[data-cursor-style="fluid-dot"] .custom-cursor-follower {
       border: none !important;
-      background: radial-gradient(circle, var(--cursor-ring-color, rgba(255, 158, 0, 0.45)) 0%, transparent 70%) !important;
-      box-shadow: 0 0 24px var(--cursor-ring-color, rgba(255, 158, 0, 0.45)) !important;
+      background: radial-gradient(circle, var(--cursor-ring-color, rgba(255, 70, 85, 0.45)) 0%, transparent 70%) !important;
+      box-shadow: 0 0 24px var(--cursor-ring-color, rgba(255, 70, 85, 0.45)) !important;
     }
     body[data-cursor-style="difference-ring"] .custom-cursor-follower {
       mix-blend-mode: difference !important;
@@ -2858,7 +2858,7 @@
       animation: neonPulseAnim 1.8s infinite ease-out;
     }
     @keyframes neonPulseAnim {
-      0% { box-shadow: 0 0 0 0 var(--cursor-primary, #ff9e00), inset 0 0 10px var(--cursor-primary, #ff9e00); }
+      0% { box-shadow: 0 0 0 0 var(--cursor-primary, #FF4655), inset 0 0 10px var(--cursor-primary, #FF4655); }
       70% { box-shadow: 0 0 0 16px transparent, inset 0 0 2px transparent; }
       100% { box-shadow: 0 0 0 0 transparent, inset 0 0 0 transparent; }
     }
@@ -2883,7 +2883,7 @@
       width: 24px;
       height: 26px;
       margin: 0 !important;
-      filter: drop-shadow(0 0 10px rgba(255, 158, 0, 0.95)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8));
+      filter: drop-shadow(0 0 10px rgba(255, 70, 85, 0.95)) drop-shadow(0 2px 5px rgba(0, 0, 0, 0.8));
     }
     .cursor-arrow-svg {
       width: 100%;
@@ -2901,9 +2901,9 @@
       width: var(--cursor-ring-size, 36px);
       height: var(--cursor-ring-size, 36px);
       border-radius: 50%;
-      border: var(--cursor-ring-border, 1.5px) solid var(--cursor-ring-color, rgba(255, 175, 50, 0.6));
-      background: radial-gradient(circle, rgba(255, 158, 0, 0.08) 0%, rgba(255, 110, 0, 0.02) 80%);
-      box-shadow: 0 0 20px rgba(255, 158, 0, 0.18), inset 0 0 10px rgba(255, 158, 0, 0.08);
+      border: var(--cursor-ring-border, 1.5px) solid var(--cursor-ring-color, rgba(255, 70, 85, 0.6));
+      background: radial-gradient(circle, rgba(255, 70, 85, 0.08) 0%, rgba(255, 70, 85, 0.02) 80%);
+      box-shadow: 0 0 20px rgba(255, 70, 85, 0.18), inset 0 0 10px rgba(255, 70, 85, 0.08);
       mix-blend-mode: var(--cursor-blend-mode, normal);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
@@ -2928,9 +2928,9 @@
     .custom-cursor-follower.is-hovering {
       width: 54px;
       height: 54px;
-      border-color: rgba(255, 185, 60, 0.95);
-      background: radial-gradient(circle, rgba(255, 175, 50, 0.22) 0%, rgba(255, 120, 0, 0.08) 100%);
-      box-shadow: 0 0 32px rgba(255, 158, 0, 0.5), inset 0 0 16px rgba(255, 158, 0, 0.15);
+      border-color: rgba(255, 70, 85, 0.95);
+      background: radial-gradient(circle, rgba(255, 70, 85, 0.22) 0%, rgba(255, 70, 85, 0.08) 100%);
+      box-shadow: 0 0 32px rgba(255, 70, 85, 0.5), inset 0 0 16px rgba(255, 70, 85, 0.15);
     }
     .custom-cursor-pointer.is-hovering .cursor-arrow-svg {
       transform: scale(1.18) rotate(-6deg);
@@ -3020,8 +3020,8 @@
     }
     .custom-cursor-follower.is-active {
       transform: translate3d(var(--fx, -100px), var(--fy, -100px), 0) translate(-50%, -50%) scale(0.8) !important;
-      border-color: #ff6b00 !important;
-      background: rgba(255, 107, 0, 0.35) !important;
+      border-color: #d92638 !important;
+      background: rgba(255, 70, 85, 0.35) !important;
     }
 
     /* Typing in forms: soften cursor */
@@ -3053,7 +3053,7 @@
       padding: 6.5rem 7% 5rem;
       position: relative;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, rgba(255, 158, 0, 0.05) 0%, transparent 70%);
+      background: radial-gradient(circle at 50% 20%, rgba(255, 70, 85, 0.05) 0%, transparent 70%);
       border-bottom: 1px solid var(--border);
     }
     .three-d-container {
@@ -3073,7 +3073,7 @@
       transform: translate(-50%, -50%);
       width: 90%;
       height: 80%;
-      background: radial-gradient(ellipse at center, rgba(255, 158, 0, 0.22) 0%, rgba(255, 122, 0, 0.06) 50%, transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(255, 70, 85, 0.22) 0%, rgba(255, 70, 85, 0.06) 50%, transparent 70%);
       filter: blur(80px);
       pointer-events: none;
       z-index: 0;
@@ -3086,14 +3086,14 @@
       border-radius: 22px;
       overflow: hidden;
       background: #000;
-      border: 1.5px solid rgba(255, 158, 0, 0.38);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 50px rgba(255, 158, 0, 0.16);
+      border: 1.5px solid rgba(255, 70, 85, 0.38);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9), 0 0 50px rgba(255, 70, 85, 0.16);
       cursor: pointer;
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s, border-color 0.3s;
     }
     .three-d-video-frame:hover {
-      border-color: rgba(255, 158, 0, 0.7);
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 65px rgba(255, 158, 0, 0.28);
+      border-color: rgba(255, 70, 85, 0.7);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 65px rgba(255, 70, 85, 0.28);
     }
     .three-d-video-frame video {
       width: 100%;
@@ -3141,10 +3141,10 @@
     }
     .three-d-sound-btn:hover,
     .three-d-sound-btn.is-unmuted {
-      background: var(--primary, #ff9e00);
-      color: #000;
-      border-color: var(--primary, #ff9e00);
-      box-shadow: 0 0 20px rgba(255, 158, 0, 0.45);
+      background: var(--primary, #FF4655);
+      color: #ffffff;
+      border-color: var(--primary, #FF4655);
+      box-shadow: 0 0 20px rgba(255, 70, 85, 0.45);
       transform: translateY(-1px);
     }
     .three-d-play-center {
@@ -3170,8 +3170,8 @@
     .three-d-timeline-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--primary, #ff9e00), #ff7a00);
-      box-shadow: 0 0 12px rgba(255, 158, 0, 0.85);
+      background: linear-gradient(90deg, var(--primary, #FF4655), #d92638);
+      box-shadow: 0 0 12px rgba(255, 70, 85, 0.85);
       border-radius: 999px;
       transition: width 0.1s linear;
     }
@@ -3183,7 +3183,7 @@
       padding: 6.5rem 7% 5rem;
       position: relative;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, rgba(255, 158, 0, 0.04) 0%, transparent 70%);
+      background: radial-gradient(circle at 50% 20%, rgba(255, 70, 85, 0.04) 0%, transparent 70%);
       border-bottom: 1px solid var(--border);
     }
     .custom-user-container {
@@ -3203,8 +3203,8 @@
       transition: border-color 0.3s, box-shadow 0.3s;
     }
     .custom-user-card:hover {
-      border-color: rgba(255, 158, 0, 0.35);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 158, 0, 0.12);
+      border-color: rgba(255, 70, 85, 0.35);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 70, 85, 0.12);
     }
     .custom-user-image-frame {
       width: 100%;
@@ -3227,7 +3227,7 @@
       transform: translate(-50%, -50%);
       width: 85%;
       height: 75%;
-      background: radial-gradient(ellipse at center, rgba(255, 158, 0, 0.16) 0%, transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(255, 70, 85, 0.16) 0%, transparent 70%);
       filter: blur(75px);
       pointer-events: none;
       z-index: 0;
@@ -3263,9 +3263,10 @@
     
     <nav>
       <a href="#home" class="active">Home</a>
-      <a href="#before-after" style="display: none !important;">Before & After</a>
-      <a href="#projects">Projects</a>
+      <a href="#memosyne-explainer">Memosyne</a>
       <a href="#three-d-video">3D Video</a>
+      <a href="#projects">Projects</a>
+      <a href="#before-after" style="display: none !important;">Before & After</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -3432,67 +3433,56 @@
       </div>
     </section>
 
-    <!-- Before & After Transformation Section -->
-    <section id="before-after" class="before-after-section" style="display: none !important;">
-      <div class="section-head reveal reveal-up">
-        <span class="section-pill reveal reveal-down">EDIT TRANSFORMATION</span>
-        <h2 class="reveal reveal-up delay-1">Before & After Breakdown</h2>
-        <p class="reveal reveal-up delay-2">Watch the raw footage transform into a high-retention commercial cut with cinematic color grading, kinetic sound design, and precision cuts.</p>
-      </div>
-
-      <div class="ba-player-container reveal reveal-scale delay-2">
-        <div class="ba-ambient-glow" aria-hidden="true"></div>
-
-        <div class="ba-player-window">
-          <!-- Window Header Bar -->
-          <div class="ba-window-header">
-            <div class="ba-window-dots" aria-hidden="true">
-              <span></span><span></span><span></span>
+    <!-- Memosyne Saas Explainer Showcase Section -->
+    <section id="memosyne-explainer" class="three-d-video-section">
+      <div class="three-d-container">
+        <div class="section-head reveal reveal-up">
+          <span class="section-pill reveal reveal-down" id="memosynePillText">SAAS EXPLAINER</span>
+          <h2 class="reveal reveal-up delay-1" id="memosyneHeading">Memosyne Saas Explainer</h2>
+          <p class="reveal reveal-up delay-2" id="memosyneDescription">High-converting SaaS explainer animation crafted with dynamic UI choreography, kinetic pacing, and visual storytelling.</p>
+        </div>
+        <div class="three-d-ambient-glow"></div>
+        <div class="three-d-video-frame" id="memosyneVideoFrame">
+          <video id="memosyneVideoPlayer" playsinline loop muted preload="metadata" src="assets/memosyne-v2.mp4"></video>
+          <div class="three-d-overlay">
+            <div class="three-d-top">
+              <button class="three-d-sound-btn" id="memosyneSoundBtn" aria-label="Toggle Sound">
+                <svg class="icon-mute" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                <svg class="icon-unmute" style="width:14px;height:14px;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span class="three-d-sound-text">Unmute</span>
+              </button>
             </div>
-            <div class="ba-window-title">
-              <span class="ba-badge-pill">BEFORE / AFTER TIMELINE</span>
-              <span>Template Trey • Color Grade & Motion Cut</span>
-            </div>
-            <button class="ba-sound-btn" id="baSoundBtn" aria-label="Toggle Sound">
-              🔊 Unmute
-            </button>
-          </div>
-
-          <!-- Video Player Frame -->
-          <div class="ba-video-frame" id="baVideoFrame" title="Click to Play / Pause">
-            <video id="beforeAfterVideo" src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792669060/shujoy-portfolio/lhvr4minwfm5bkicg1dk.mp4" playsinline muted loop preload="metadata"></video>
-            
-            <div class="ba-center-play">▶</div>
-
-            <!-- Bottom Progress Line -->
-            <div class="ba-timeline-bar">
-              <div class="ba-timeline-fill" id="baTimeFill"></div>
+            <div class="three-d-bottom">
+              <div class="three-d-timeline-bar" id="memosyneTimeline"><div class="three-d-timeline-fill" id="memosyneTimelineFill"></div></div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- 4 Pillars of Transformation -->
-      <div class="ba-grid-cards reveal reveal-up delay-3">
-        <div class="ba-card-item">
-          <div class="ba-card-icon">🎨</div>
-          <div class="ba-card-title">Color Grading & LUT</div>
-          <div class="ba-card-desc">Transforms flat, low-contrast log capture into rich, filmic commercial color with tailored hue separation.</div>
+    <!-- Standalone 3D Video Editor Section -->
+    <section id="three-d-video" class="three-d-video-section">
+      <div class="three-d-container">
+        <div class="section-head reveal reveal-up">
+          <span class="section-pill reveal reveal-down" id="threeDPillText">3D MOTION & CGI</span>
+          <h2 class="reveal reveal-up delay-1" id="threeDHeading">3D Animation & Visual Storytelling</h2>
+          <p class="reveal reveal-up delay-2" id="threeDDescription">Commercial 3D product simulation, dynamic camera pacing, and kinetic CGI visual storytelling.</p>
         </div>
-        <div class="ba-card-item">
-          <div class="ba-card-icon">🔊</div>
-          <div class="ba-card-title">Spatial Sound Design</div>
-          <div class="ba-card-desc">Multi-track soundscapes engineered with low-end risers, impacts, whooshes, and crystal-clear audio mastering.</div>
-        </div>
-        <div class="ba-card-item">
-          <div class="ba-card-icon">⚡</div>
-          <div class="ba-card-title">Kinetic Motion & VFX</div>
-          <div class="ba-card-desc">Precision speed-ramping, camera zooms, and motion typography synchronized on every musical beat.</div>
-        </div>
-        <div class="ba-card-item">
-          <div class="ba-card-icon">📈</div>
-          <div class="ba-card-title">Retention Optimization</div>
-          <div class="ba-card-desc">Engineered to hook the audience in the first 3 seconds, eliminating drop-off and maximizing viewer watch-time.</div>
+        <div class="three-d-ambient-glow"></div>
+        <div class="three-d-video-frame" id="threeDVideoFrame">
+          <video id="threeDVideoPlayer" playsinline loop muted preload="metadata" src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668958/shujoy-portfolio/z1ffnmhnxgnzfaiitvgk.mp4"></video>
+          <div class="three-d-overlay">
+            <div class="three-d-top">
+              <button class="three-d-sound-btn" id="threeDSoundBtn" aria-label="Toggle Sound">
+                <svg class="icon-mute" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                <svg class="icon-unmute" style="width:14px;height:14px;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span class="three-d-sound-text">Unmute</span>
+              </button>
+            </div>
+            <div class="three-d-bottom">
+              <div class="three-d-timeline-bar" id="threeDTimeline"><div class="three-d-timeline-fill" id="threeDTimelineFill"></div></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -3712,29 +3702,67 @@
       </div>
     </section>
 
-    <!-- Standalone 3D Video Editor Section -->
-    <section id="three-d-video" class="three-d-video-section">
-      <div class="three-d-container">
-        <div class="section-head reveal reveal-up">
-          <span class="section-pill reveal reveal-down" id="threeDPillText">3D MOTION & CGI</span>
-          <h2 class="reveal reveal-up delay-1" id="threeDHeading">3D Animation & Visual Storytelling</h2>
-          <p class="reveal reveal-up delay-2" id="threeDDescription">Commercial 3D product simulation, dynamic camera pacing, and kinetic CGI visual storytelling.</p>
-        </div>
-        <div class="three-d-ambient-glow"></div>
-        <div class="three-d-video-frame" id="threeDVideoFrame">
-          <video id="threeDVideoPlayer" playsinline loop muted preload="metadata" src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668958/shujoy-portfolio/z1ffnmhnxgnzfaiitvgk.mp4"></video>
-          <div class="three-d-overlay">
-            <div class="three-d-top">
-              <button class="three-d-sound-btn" id="threeDSoundBtn" aria-label="Toggle Sound">
-                <svg class="icon-mute" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-                <svg class="icon-unmute" style="width:14px;height:14px;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                <span class="three-d-sound-text">Unmute</span>
-              </button>
+    <!-- Before & After Transformation Section -->
+    <section id="before-after" class="before-after-section" style="display: none !important;">
+      <div class="section-head reveal reveal-up">
+        <span class="section-pill reveal reveal-down">EDIT TRANSFORMATION</span>
+        <h2 class="reveal reveal-up delay-1">Before & After Breakdown</h2>
+        <p class="reveal reveal-up delay-2">Watch the raw footage transform into a high-retention commercial cut with cinematic color grading, kinetic sound design, and precision cuts.</p>
+      </div>
+
+      <div class="ba-player-container reveal reveal-scale delay-2">
+        <div class="ba-ambient-glow" aria-hidden="true"></div>
+
+        <div class="ba-player-window">
+          <!-- Window Header Bar -->
+          <div class="ba-window-header">
+            <div class="ba-window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
             </div>
-            <div class="three-d-bottom">
-              <div class="three-d-timeline-bar" id="threeDTimeline"><div class="three-d-timeline-fill" id="threeDTimelineFill"></div></div>
+            <div class="ba-window-title">
+              <span class="ba-badge-pill">BEFORE / AFTER TIMELINE</span>
+              <span>Template Trey • Color Grade & Motion Cut</span>
+            </div>
+            <button class="ba-sound-btn" id="baSoundBtn" aria-label="Toggle Sound">
+              🔊 Unmute
+            </button>
+          </div>
+
+          <!-- Video Player Frame -->
+          <div class="ba-video-frame" id="baVideoFrame" title="Click to Play / Pause">
+            <video id="beforeAfterVideo" src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792669060/shujoy-portfolio/lhvr4minwfm5bkicg1dk.mp4" playsinline muted loop preload="metadata"></video>
+            
+            <div class="ba-center-play">▶</div>
+
+            <!-- Bottom Progress Line -->
+            <div class="ba-timeline-bar">
+              <div class="ba-timeline-fill" id="baTimeFill"></div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- 4 Pillars of Transformation -->
+      <div class="ba-grid-cards reveal reveal-up delay-3">
+        <div class="ba-card-item">
+          <div class="ba-card-icon">🎨</div>
+          <div class="ba-card-title">Color Grading & LUT</div>
+          <div class="ba-card-desc">Transforms flat, low-contrast log capture into rich, filmic commercial color with tailored hue separation.</div>
+        </div>
+        <div class="ba-card-item">
+          <div class="ba-card-icon">🔊</div>
+          <div class="ba-card-title">Spatial Sound Design</div>
+          <div class="ba-card-desc">Multi-track soundscapes engineered with low-end risers, impacts, whooshes, and crystal-clear audio mastering.</div>
+        </div>
+        <div class="ba-card-item">
+          <div class="ba-card-icon">⚡</div>
+          <div class="ba-card-title">Kinetic Motion & VFX</div>
+          <div class="ba-card-desc">Precision speed-ramping, camera zooms, and motion typography synchronized on every musical beat.</div>
+        </div>
+        <div class="ba-card-item">
+          <div class="ba-card-icon">📈</div>
+          <div class="ba-card-title">Retention Optimization</div>
+          <div class="ba-card-desc">Engineered to hook the audience in the first 3 seconds, eliminating drop-off and maximizing viewer watch-time.</div>
         </div>
       </div>
     </section>
@@ -3789,7 +3817,7 @@
                 <h3 class="exp-role">Video editor & Motion design</h3>
                 <div class="exp-company">Cinex Creative Agency · Full-time</div>
               </div>
-              <span class="exp-badge" style="color: #ff9e00; background: rgba(255, 158, 0, 0.15); border-color: rgba(255, 158, 0, 0.3);">Agency</span>
+              <span class="exp-badge" style="color: #FF4655; background: rgba(255, 70, 85, 0.15); border-color: rgba(255, 70, 85, 0.3);">Agency</span>
             </div>
             <div class="exp-meta">
               <span>📅 May 2026 - Sep 2026 · 5 mos</span>
@@ -4543,30 +4571,30 @@
 
       
       // ============================================================
-      // 3D VIDEO STANDALONE PLAYER INTERACTIVITY
+      // STANDALONE VIDEO SHOWCASE PLAYER INTERACTIVITY
       // ============================================================
-      function initThreeDVideoControls() {
-        const frame = document.getElementById('threeDVideoFrame');
-        const video = document.getElementById('threeDVideoPlayer');
-        const soundBtn = document.getElementById('threeDSoundBtn');
-        const timeFill = document.getElementById('threeDTimelineFill');
-        const timeline = document.getElementById('threeDTimeline');
+      /**
+       * Binds scroll autoplay, loop protection, mute toggle, and timeline scrubbing
+       * for standalone video showcase sections (Memosyne SaaS Explainer & 3D Video).
+       */
+      function initStandaloneVideoPlayer({ frameId, videoId, soundBtnId, timeFillId, timelineId }) {
+        const frame = document.getElementById(frameId);
+        const video = document.getElementById(videoId);
+        const soundBtn = document.getElementById(soundBtnId);
+        const timeFill = document.getElementById(timeFillId);
+        const timeline = document.getElementById(timelineId);
         if (!frame || !video) return;
 
-        let isThreeDMuted = true;
+        let isMuted = true;
         video.muted = true;
 
-        // Autoplay on view
+        // Autoplay when visible in viewport, pause & mute when scrolled away
         const obs = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
-              if (window._threeDAutoplay !== false) {
-                video.muted = isThreeDMuted;
-                video.play().catch(() => {});
-                frame.classList.remove('is-paused');
-              } else {
-                frame.classList.add('is-paused');
-              }
+              video.muted = isMuted;
+              video.play().catch(() => {});
+              frame.classList.remove('is-paused');
             } else {
               video.pause();
               video.muted = true;
@@ -4579,23 +4607,21 @@
         video.addEventListener('play', () => frame.classList.remove('is-paused'));
         video.addEventListener('pause', () => frame.classList.add('is-paused'));
 
-        // Sound toggle
         if (soundBtn) {
           soundBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            isThreeDMuted = !isThreeDMuted;
-            video.muted = isThreeDMuted;
+            isMuted = !isMuted;
+            video.muted = isMuted;
             const muteIcon = soundBtn.querySelector('.icon-mute');
             const unmuteIcon = soundBtn.querySelector('.icon-unmute');
             const text = soundBtn.querySelector('.three-d-sound-text');
-            if (muteIcon) muteIcon.style.display = isThreeDMuted ? 'inline-block' : 'none';
-            if (unmuteIcon) unmuteIcon.style.display = isThreeDMuted ? 'none' : 'inline-block';
-            if (text) text.textContent = isThreeDMuted ? 'Unmute' : 'Mute';
-            soundBtn.classList.toggle('is-unmuted', !isThreeDMuted);
+            if (muteIcon) muteIcon.style.display = isMuted ? 'inline-block' : 'none';
+            if (unmuteIcon) unmuteIcon.style.display = isMuted ? 'none' : 'inline-block';
+            if (text) text.textContent = isMuted ? 'Unmute' : 'Mute';
+            soundBtn.classList.toggle('is-unmuted', !isMuted);
           });
         }
 
-        // Timeline progress
         video.addEventListener('timeupdate', () => {
           if (timeFill && video.duration) {
             const pct = (video.currentTime / video.duration) * 100;
@@ -4603,7 +4629,6 @@
           }
         });
 
-        // Click on timeline to scrub
         if (timeline) {
           timeline.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -4615,17 +4640,31 @@
           });
         }
 
-        // Click frame to toggle play / pause
         frame.addEventListener('click', (e) => {
-          if (e.target.closest('#threeDSoundBtn') || e.target.closest('#threeDTimeline')) return;
-          // Never stop on click! If paused, resume; if playing, keep playing!
+          if (e.target.closest('#' + soundBtnId) || e.target.closest('#' + timelineId)) return;
+          // Never stop on click! If paused, resume; if playing, keep playing.
           if (video.paused) {
             video.play().catch(() => {});
             frame.classList.remove('is-paused');
           }
         });
       }
-      initThreeDVideoControls();
+
+      initStandaloneVideoPlayer({
+        frameId: 'memosyneVideoFrame',
+        videoId: 'memosyneVideoPlayer',
+        soundBtnId: 'memosyneSoundBtn',
+        timeFillId: 'memosyneTimelineFill',
+        timelineId: 'memosyneTimeline'
+      });
+
+      initStandaloneVideoPlayer({
+        frameId: 'threeDVideoFrame',
+        videoId: 'threeDVideoPlayer',
+        soundBtnId: 'threeDSoundBtn',
+        timeFillId: 'threeDTimelineFill',
+        timelineId: 'threeDTimeline'
+      });
 
       // Copy Email Toast
       const copyBtn = document.getElementById('copyEmailBtn');
