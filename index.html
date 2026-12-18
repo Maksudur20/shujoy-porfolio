@@ -17,8 +17,6 @@
       document.write('<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"><\/script>');
     }
   </script>
-  <!-- Dynamic Customizer & Config Engine -->
-  <script src="site-engine.js"></script>
 
   <style>
     :root {
@@ -3265,7 +3263,7 @@
     
     <nav>
       <a href="#home" class="active">Home</a>
-      <a href="#before-after">Before & After</a>
+      <a href="#before-after" style="display: none !important;">Before & After</a>
       <a href="#projects">Projects</a>
       <a href="#three-d-video">3D Video</a>
       <a href="#experience">Experience</a>
@@ -3435,7 +3433,7 @@
     </section>
 
     <!-- Before & After Transformation Section -->
-    <section id="before-after" class="before-after-section">
+    <section id="before-after" class="before-after-section" style="display: none !important;">
       <div class="section-head reveal reveal-up">
         <span class="section-pill reveal reveal-down">EDIT TRANSFORMATION</span>
         <h2 class="reveal reveal-up delay-1">Before & After Breakdown</h2>
@@ -3719,7 +3717,7 @@
       <div class="three-d-container">
         <div class="section-head reveal reveal-up">
           <span class="section-pill reveal reveal-down" id="threeDPillText">3D MOTION & CGI</span>
-          <h2 class="reveal reveal-up delay-1" id="threeDHeading">3D Video Editor & Motion Design</h2>
+          <h2 class="reveal reveal-up delay-1" id="threeDHeading">3D Animation & Visual Storytelling</h2>
           <p class="reveal reveal-up delay-2" id="threeDDescription">Commercial 3D product simulation, dynamic camera pacing, and kinetic CGI visual storytelling.</p>
         </div>
         <div class="three-d-ambient-glow"></div>
@@ -4647,8 +4645,7 @@
       if (typewriterEl) {
         const defaultPhrases = [
           "Video Editor",
-          "Motion Designer",
-          "Video Editor & Motion Designer"
+          "Motion Designer"
         ];
         let pIndex = 0;
         let cIndex = defaultPhrases[0].length;
