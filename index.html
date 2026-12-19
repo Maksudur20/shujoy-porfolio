@@ -3695,7 +3695,7 @@
             <!-- SaaS Video 1: Memosyne v2 -->
             <div class="video-card active is-landscape" data-index="0">
               <div class="video-frame">
-                <video src="assets/memosyne-v2.mp4" playsinline muted preload="metadata"></video>
+                <video src="assets/memosyne-v2.mp4" poster="assets/memosyne-poster.jpg" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
                   <div class="top-controls">
                     <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
@@ -3710,7 +3710,22 @@
             <!-- SaaS Video 2: GhuriCommerce v2 -->
             <div class="video-card is-landscape" data-index="1">
               <div class="video-frame">
-                <video src="assets/ghuricommerce-v2.mp4" playsinline muted preload="metadata"></video>
+                <video src="assets/ghuricommerce-v2.mp4" poster="assets/ghuricommerce-poster.jpg" playsinline muted preload="metadata"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SaaS Video 3: Firefly AI Promo -->
+            <div class="video-card is-landscape" data-index="2">
+              <div class="video-frame">
+                <video src="assets/firefly-ai-promo.mp4" poster="assets/firefly-poster.jpg" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
                   <div class="top-controls">
                     <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
@@ -4651,6 +4666,7 @@
         let isDragging = false;
         let currentTranslate = 0;
         let currentIndex = 0;
+        let lastActiveIdx = null;
 
         // Build pagination dots
         if (dotsContainer) {
@@ -4684,6 +4700,9 @@
             if (idx === currentIndex) {
               card.classList.add('active');
               if (video) {
+                if (lastActiveIdx !== null && lastActiveIdx !== currentIndex) {
+                  video.currentTime = 0;
+                }
                 video.muted = isMuted;
                 video.play().catch(() => {});
               }
@@ -4694,12 +4713,12 @@
               }
             } else {
               card.classList.remove('active');
-              if (video) {
+              if (video && !video.paused) {
                 video.pause();
-                video.currentTime = 0;
               }
             }
           });
+          lastActiveIdx = currentIndex;
 
           dots.forEach((dot, idx) => {
             dot.classList.toggle('active', idx === currentIndex);
