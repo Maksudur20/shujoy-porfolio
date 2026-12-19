@@ -5395,7 +5395,6 @@
           void clone.offsetWidth;
 
           sourceCard.classList.add('is-picked');
-          if (window.lenis) window.lenis.stop();
           backdrop.classList.add('is-open');
 
           requestAnimationFrame(() => {
@@ -5419,7 +5418,6 @@
             clone.remove();
             sourceCard.classList.remove('is-picked');
             backdrop.classList.remove('is-open');
-            if (window.lenis) window.lenis.start();
             isAnimating = false;
             return;
           }
@@ -5435,23 +5433,44 @@
           void clone.offsetWidth;
 
           backdrop.classList.remove('is-open');
-          clone.style.transition = 'transform 0.46s cubic-bezier(0.32, 0.08, 0.24, 1), opacity 0.36s ease';
+          clone.style.transition = 'transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1)';
           clone.style.transform = 'translate3d(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px), 0) scale(' + sx + ', ' + sy + ')';
-          clone.style.opacity = '0.2';
+          clone.style.opacity = '0';
+
+          // Crossfade source card cleanly during final return
+          setTimeout(() => {
+            sourceCard.classList.remove('is-picked');
+          }, 260);
 
           let cleaned = false;
           const cleanup = () => {
             if (cleaned) return;
             cleaned = true;
+            clone.removeEventListener('transitionend', onTransformEnd);
             clone.remove();
             sourceCard.classList.remove('is-picked');
-            if (window.lenis) window.lenis.start();
             isAnimating = false;
           };
 
-          clone.addEventListener('transitionend', cleanup, { once: true });
-          setTimeout(cleanup, 500);
+          const onTransformEnd = (e) => {
+            if (e.propertyName === 'transform') {
+              cleanup();
+            }
+          };
+
+          clone.addEventListener('transitionend', onTransformEnd);
+          setTimeout(cleanup, 520);
         }
+
+        // Prevent background scroll while spotlight card is open without collapsing scrollbar
+        const preventBgScroll = (e) => {
+          if (activeSpotlight && !(e.target && e.target.closest && e.target.closest('.exp-spotlight-card'))) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        };
+        window.addEventListener('wheel', preventBgScroll, { passive: false, capture: true });
+        window.addEventListener('touchmove', preventBgScroll, { passive: false, capture: true });
 
         cards.forEach(card => {
           card.addEventListener('click', (e) => {
