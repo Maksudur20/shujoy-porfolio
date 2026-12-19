@@ -8,7 +8,7 @@
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Lenis Momentum Smooth Scroll (Local Fast Engine + CDN Fallback) -->
   <script src="lenis.min.js"></script>
@@ -37,9 +37,9 @@
       --glow-purple: rgba(255, 70, 85, 0.25);
 
       /* Dynamic Typography Tokens */
-      --font-heading: 'Outfit', sans-serif;
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
       --font-body: 'Plus Jakarta Sans', sans-serif;
-      --font-accent: 'Space Grotesk', sans-serif;
+      --font-accent: 'Plus Jakarta Sans', sans-serif;
 
       /* Dynamic Footer Tokens */
       --footer-bg: #07080c;
@@ -92,7 +92,7 @@
     }
 
     h1, h2, h3, h4, .title-text, .hero-title {
-      font-family: var(--font-heading, 'Outfit', sans-serif);
+      font-family: var(--font-heading, 'Plus Jakarta Sans', sans-serif);
     }
 
     /* Ambient Background Glows */
@@ -177,7 +177,7 @@
       gap: 0.18rem;
     }
     .brand-logo .title-text {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
       font-size: 1.25rem;
       letter-spacing: 0.5px;
@@ -306,7 +306,7 @@
     }
 
     .hero-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 4.6rem;
       line-height: 1.08;
       font-weight: 900;
@@ -540,7 +540,7 @@
       margin-top: 1rem;
     }
     .timecode {
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.9rem;
       color: var(--accent-amber);
       background: rgba(255, 70, 85, 0.08);
@@ -575,7 +575,7 @@
       font-size: 0.65rem;
       color: var(--text-dim);
       width: 20px;
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
     .track-clip {
       height: 100%;
@@ -626,7 +626,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.08rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -687,7 +687,7 @@
       }
     }
     .section-head h2 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 2.8rem;
       font-weight: 800;
       letter-spacing: -0.5px;
@@ -724,7 +724,7 @@
       display: flex;
       align-items: center;
       gap: 0.8rem;
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.95rem;
       color: var(--text-muted);
     }
@@ -858,7 +858,7 @@
     .ba-window-dots span:nth-child(2) { background: #f59e0b; }
     .ba-window-dots span:nth-child(3) { background: #10b981; }
     .ba-window-title {
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.82rem;
       color: var(--text-muted);
       letter-spacing: 0.5px;
@@ -973,7 +973,7 @@
       margin-bottom: 0.8rem;
     }
     .ba-card-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.05rem;
       font-weight: 700;
       color: #fff;
@@ -1256,7 +1256,7 @@
       border-top: 1px solid var(--border);
     }
     .video-card-info h3 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.25rem;
       font-weight: 700;
       color: #fff;
@@ -1370,7 +1370,7 @@
       gap: 0.5rem;
     }
     .exp-role {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.35rem;
       font-weight: 700;
       color: #fff;
@@ -1423,11 +1423,16 @@
     /* SOFTWARE & TOOLKIT SECTION (Figma Badges Ae, Pr, C4D, Blender)*/
     /* ------------------------------------------------------------- */
     .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 1.5rem;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto 3rem;
+    }
+    .skills-grid .software-card {
+      flex: 1 1 235px;
+      max-width: 262px;
     }
 
     .software-card {
@@ -1468,7 +1473,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Space Grotesk', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.6rem;
       font-weight: 800;
       color: #fff;
@@ -1504,9 +1509,24 @@
       border: 2px solid #10b981;
       color: #10b981;
     }
+    .badge-antigravity {
+      background: linear-gradient(135deg, #240812, #521024);
+      border: 2px solid #FF4655;
+      color: #FF4655;
+    }
+    .badge-chatgpt {
+      background: linear-gradient(135deg, #072921, #0d5947);
+      border: 2px solid #10a37f;
+      color: #34d399;
+    }
+    .badge-claude {
+      background: linear-gradient(135deg, #2b150d, #5c2c1b);
+      border: 2px solid #d97757;
+      color: #f39c7e;
+    }
 
     .software-card h4 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 1.25rem;
       font-weight: 700;
       color: #fff;
@@ -1562,7 +1582,7 @@
       backdrop-filter: blur(20px);
     }
     .contact-card-main h2 {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 2.8rem;
       font-weight: 800;
       margin-bottom: 0.8rem;
@@ -1723,8 +1743,12 @@
         font-size: 0.95rem;
       }
       .skills-grid {
+        display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 1.1rem;
+      }
+      .skills-grid .software-card {
+        max-width: none;
       }
       .software-card {
         padding: 1.5rem 1.1rem;
@@ -1893,8 +1917,12 @@
 
       /* Skills grid on mobile phones */
       .skills-grid {
+        display: grid;
         grid-template-columns: 1fr;
         gap: 1rem;
+      }
+      .skills-grid .software-card {
+        max-width: none;
       }
 
       /* Contact Section on mobile */
@@ -2163,7 +2191,7 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       pointer-events: none;
       transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
                   transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2189,7 +2217,7 @@
       letter-spacing: 1.5px;
       font-weight: 700;
       color: #fff;
-      font-family: 'Space Grotesk', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       min-width: 65px;
     }
     .cue-cursor {
@@ -2287,7 +2315,7 @@
     }
 
     .hero-left-content .hero-title {
-      font-family: 'Outfit', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: clamp(2.6rem, 3.8vw, 4.1rem);
       line-height: 1.08;
       font-weight: 900;
@@ -3998,6 +4026,44 @@
           <div class="software-logo-badge badge-davinci">Da</div>
           <h4>DaVinci Resolve</h4>
           <p>Advanced Color Grading, Look Dev, Matching & Finishing</p>
+        </div>
+
+        <!-- Antigravity -->
+        <div class="software-card antigravity reveal reveal-right delay-1">
+          <div class="software-logo-badge badge-antigravity">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 16-7-4-7 4 7-16z"/>
+            </svg>
+          </div>
+          <h4>Antigravity</h4>
+          <p>AI-Assisted Motion Workflows, Interactive Web & Creative Automation</p>
+        </div>
+
+        <!-- ChatGPT -->
+        <div class="software-card chatgpt reveal reveal-up delay-2">
+          <div class="software-logo-badge badge-chatgpt">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a4.5 4.5 0 0 0-3.89 2.25L4.7 10.16a4.5 4.5 0 0 0 1.65 6.15l1.9 1.1"/>
+              <path d="M22 12a4.5 4.5 0 0 0-2.25-3.89l-5.91-3.41a4.5 4.5 0 0 0-6.15 1.65L6.59 8.25"/>
+              <path d="M12 22a4.5 4.5 0 0 0 3.89-2.25l3.41-5.91a4.5 4.5 0 0 0-1.65-6.15l-1.9-1.1"/>
+              <path d="M2 12a4.5 4.5 0 0 0 2.25 3.89l5.91 3.41a4.5 4.5 0 0 0 6.15-1.65l1.1-1.9"/>
+            </svg>
+          </div>
+          <h4>ChatGPT</h4>
+          <p>Hook Scripting, Creative Ideation, Concepting & Storyboarding</p>
+        </div>
+
+        <!-- Claude -->
+        <div class="software-card claude reveal reveal-left delay-3">
+          <div class="software-logo-badge badge-claude">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="3" x2="12" y2="21"/>
+              <line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/>
+              <line x1="19.8" y1="7.5" x2="4.2" y2="16.5"/>
+            </svg>
+          </div>
+          <h4>Claude</h4>
+          <p>Narrative Structuring, Prompt Engineering & SaaS Explainer Scripts</p>
         </div>
       </div>
 
