@@ -1304,45 +1304,215 @@
     }
 
     /* ------------------------------------------------------------- */
-    /* EXPERIENCE SECTION (Farhan's exact LinkedIn journey)          */
+    /* EXPERIENCE SECTION (Layered Card Deck & Focus Blur Spotlight) */
     /* ------------------------------------------------------------- */
     .experience-section {
       padding-top: 6rem;
+      position: relative;
     }
     .experience-timeline {
-      max-width: 900px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 1.8rem;
       position: relative;
+      padding: 1.2rem 0 2.5rem;
     }
+    /* Crimson ambient glow behind stacked deck */
     .experience-timeline::before {
       content: '';
       position: absolute;
-      top: 20px;
-      bottom: 20px;
-      left: 28px;
-      width: 2px;
-      background: linear-gradient(180deg, var(--accent-amber) 0%, rgba(255, 70, 85, 0.4) 50%, rgba(255, 255, 255, 0.05) 100%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 92%;
+      height: 80%;
+      background: radial-gradient(ellipse at center, rgba(255, 70, 85, 0.2) 0%, rgba(255, 70, 85, 0.05) 55%, transparent 75%);
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .exp-card {
       display: flex;
-      gap: 1.6rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.8rem;
+      gap: 1.5rem;
+      background: linear-gradient(165deg, rgba(22, 26, 40, 0.96) 0%, rgba(12, 15, 23, 0.98) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 22px;
+      padding: 1.65rem 1.85rem;
       position: relative;
-      backdrop-filter: blur(14px);
-      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      cursor: pointer;
+      height: 235px;
+      overflow: hidden;
+      transform-origin: center top;
+      --stack-scale: 1;
+      transform: translate3d(0, 0, 0) scale(var(--stack-scale));
+      box-shadow:
+        0 -14px 36px rgba(0, 0, 0, 0.78),
+        0 18px 45px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.35s ease,
+                  filter 0.35s ease;
     }
+    .exp-card:not(:first-child) {
+      margin-top: -135px;
+    }
+    /* Progressive depth layering top-to-bottom like overlapping letters */
+    .exp-card:nth-child(1) {
+      --stack-scale: 0.925;
+      z-index: 1;
+      background: linear-gradient(165deg, rgba(16, 19, 31, 0.96) 0%, rgba(10, 12, 19, 0.98) 100%);
+    }
+    .exp-card:nth-child(2) {
+      --stack-scale: 0.95;
+      z-index: 2;
+      background: linear-gradient(165deg, rgba(19, 23, 36, 0.97) 0%, rgba(11, 14, 22, 0.98) 100%);
+    }
+    .exp-card:nth-child(3) {
+      --stack-scale: 0.975;
+      z-index: 3;
+      background: linear-gradient(165deg, rgba(22, 26, 41, 0.97) 0%, rgba(13, 16, 25, 0.99) 100%);
+    }
+    .exp-card:nth-child(4) {
+      --stack-scale: 1;
+      z-index: 4;
+      background: linear-gradient(165deg, rgba(25, 30, 46, 0.98) 0%, rgba(14, 17, 27, 0.99) 100%);
+    }
+
+    /* Subtle bottom fade inside stacked deck */
+    .exp-card:not(.exp-spotlight-card)::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54px;
+      background: linear-gradient(180deg, transparent 0%, rgba(10, 12, 19, 0.94) 92%);
+      pointer-events: none;
+      z-index: 3;
+    }
+
     .exp-card:hover {
-      transform: translateX(6px);
-      border-color: rgba(255, 70, 85, 0.4);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      transform: translate3d(0, -24px, 0) scale(calc(var(--stack-scale) + 0.015));
+      border-color: rgba(255, 70, 85, 0.72);
+      box-shadow:
+        0 -16px 40px rgba(0, 0, 0, 0.88),
+        0 22px 55px rgba(255, 70, 85, 0.28),
+        0 0 28px rgba(255, 70, 85, 0.22),
+        inset 0 1px 0 rgba(255, 70, 85, 0.55);
     }
+
+    .exp-card.is-picked {
+      opacity: 0.14 !important;
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .exp-pick-hint {
+      position: absolute;
+      bottom: 14px;
+      right: 20px;
+      z-index: 4;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      background: rgba(255, 70, 85, 0.12);
+      border: 1px solid rgba(255, 70, 85, 0.35);
+      padding: 0.24rem 0.68rem;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      pointer-events: none;
+    }
+    .exp-card:hover .exp-pick-hint {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Spotlight Blur Backdrop & Elevated Card */
+    .exp-spotlight-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(6, 7, 12, 0.72);
+      backdrop-filter: blur(18px) brightness(0.65);
+      -webkit-backdrop-filter: blur(18px) brightness(0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .exp-spotlight-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .exp-card.exp-spotlight-card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 9995;
+      width: min(760px, 92vw);
+      height: auto;
+      max-height: 85vh;
+      overflow-y: auto;
+      margin: 0 !important;
+      padding: 2.2rem 2.2rem 1.8rem;
+      cursor: default;
+      border: 1.5px solid rgba(255, 70, 85, 0.72);
+      background: linear-gradient(160deg, rgba(24, 29, 46, 0.97) 0%, rgba(11, 14, 22, 0.99) 100%);
+      box-shadow:
+        0 35px 95px rgba(0, 0, 0, 0.94),
+        0 0 70px rgba(255, 70, 85, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+    .exp-card.exp-spotlight-card:hover {
+      transform: translate3d(-50%, -50%, 0) scale(1);
+    }
+    .exp-spotlight-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      z-index: 6;
+    }
+    .exp-spotlight-close:hover {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 70, 85, 0.55);
+      transform: scale(1.08);
+    }
+    .exp-spotlight-footer-hint {
+      margin-top: 1.25rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-align: right;
+      letter-spacing: 0.3px;
+    }
+
     .exp-icon-box {
       width: 56px;
       height: 56px;
@@ -1365,23 +1535,25 @@
     }
     .exp-content {
       flex: 1;
+      min-width: 0;
     }
     .exp-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       flex-wrap: wrap;
       gap: 0.5rem;
+      padding-right: 2rem;
     }
     .exp-role {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 700;
       color: #fff;
     }
     .exp-company {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--accent-amber);
       font-weight: 600;
       margin-top: 0.1rem;
@@ -1399,7 +1571,7 @@
     .exp-meta {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 0.8rem;
+      margin-bottom: 0.75rem;
       display: flex;
       gap: 1rem;
       flex-wrap: wrap;
@@ -1884,13 +2056,17 @@
         padding: 1.2rem;
       }
 
-      /* Experience Timeline cards on mobile */
-      .experience-timeline::before {
-        left: 20px;
-      }
+      /* Experience Layered Deck on mobile */
       .exp-card {
-        padding: 1.25rem 1rem;
-        gap: 1rem;
+        padding: 1.25rem 1.05rem;
+        gap: 0.95rem;
+        height: 215px;
+      }
+      .exp-card:not(:first-child) {
+        margin-top: -115px;
+      }
+      .exp-card.exp-spotlight-card {
+        padding: 1.6rem 1.2rem;
       }
       .exp-icon-box {
         width: 44px;
@@ -2106,11 +2282,6 @@
     }
 
     /* Interactive hover states when in-view */
-    .exp-card.reveal.in-view:hover {
-      transform: translate3d(6px, -3px, 0) !important;
-      border-color: rgba(255, 70, 85, 0.45);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
-    }
     .software-card.reveal.in-view {
       border: 1px solid rgba(255, 255, 255, 0.08) !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -3881,10 +4052,11 @@
         <span class="section-pill reveal reveal-down">Career Journey</span>
       </div>
 
-      <div class="experience-timeline">
+      <div class="experience-timeline reveal reveal-up delay-1" id="experienceDeck">
         
         <!-- Experience 1 -->
-        <div class="exp-card reveal reveal-right delay-1">
+        <div class="exp-card" tabindex="0" role="button" aria-label="Open experience card">
+          <span class="exp-pick-hint">Open Card ↗</span>
           <div class="exp-icon-box">
             <span class="fallback-letter">🎬</span>
           </div>
@@ -3913,7 +4085,8 @@
         </div>
 
         <!-- Experience 2 -->
-        <div class="exp-card reveal reveal-left delay-2">
+        <div class="exp-card" tabindex="0" role="button" aria-label="Open experience card">
+          <span class="exp-pick-hint">Open Card ↗</span>
           <div class="exp-icon-box">
             <span class="fallback-letter">⚡</span>
           </div>
@@ -3941,7 +4114,8 @@
         </div>
 
         <!-- Experience 3 -->
-        <div class="exp-card reveal reveal-right delay-2">
+        <div class="exp-card" tabindex="0" role="button" aria-label="Open experience card">
+          <span class="exp-pick-hint">Open Card ↗</span>
           <div class="exp-icon-box" style="background: #241442;">
             <span class="fallback-letter">🦋</span>
           </div>
@@ -3969,7 +4143,8 @@
         </div>
 
         <!-- Experience 4 -->
-        <div class="exp-card reveal reveal-left delay-3">
+        <div class="exp-card" tabindex="0" role="button" aria-label="Open experience card">
+          <span class="exp-pick-hint">Open Card ↗</span>
           <div class="exp-icon-box">
             <span class="fallback-letter">📺</span>
           </div>
@@ -4122,6 +4297,9 @@
 
   <!-- Toast notification -->
   <div class="toast-notice" id="toastNotice">Email copied to clipboard!</div>
+
+  <!-- Career Journey Focus Blur Backdrop -->
+  <div class="exp-spotlight-backdrop" id="expSpotlightBackdrop" aria-hidden="true"></div>
 
   <!-- Floating Back to Top / Home Button (Directly beneath "Let's collaborate" at right: 7%) -->
   <button id="floatingHomeBtn" class="floating-home-btn" aria-label="Back to Top" title="Back to Home">
@@ -5072,7 +5250,7 @@
           const el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement ? e.target.parentElement : null);
           const videoTarget = el && el.closest ? el.closest('video, .video-card, .saas-card, .video-frame, .ba-video-frame, .carousel-track, .saas-3d-stage, .ba-container') : null;
           // Interactive link & button detection (including video sound buttons & controls)
-          const isInteractive = el && el.closest ? el.closest('a, button, input[type="submit"], input[type="button"], .btn, .dot-pill, .sound-toggle-btn, .hero-sound-btn, .ba-sound-btn, .video-progress-bar, .software-card, .exp-card, .discipline-tag, .faq-item, .contact-card, .tab-btn, .service-card, .filter-btn, [role="button"], .carousel-arrow, .floating-home-btn, .social-icon-btn, .stat-badge') : null;
+          const isInteractive = el && el.closest ? el.closest('a, button, input[type="submit"], input[type="button"], .btn, .dot-pill, .sound-toggle-btn, .hero-sound-btn, .ba-sound-btn, .video-progress-bar, .software-card, .exp-card, .exp-spotlight-close, .discipline-tag, .faq-item, .contact-card, .tab-btn, .service-card, .filter-btn, [role="button"], .carousel-arrow, .floating-home-btn, .social-icon-btn, .stat-badge') : null;
           if (isInteractive) {
             cursorFollower.classList.add('is-hovering');
             cursorPointer.classList.add('is-hovering');
@@ -5165,6 +5343,165 @@
           cursorPointer.classList.remove('is-active');
         });
       }
+
+      // ============================================================
+      // 3B. CAREER JOURNEY LAYERED CARD DECK (FLIP PICK & TUCK-BACK)
+      // ============================================================
+      function initExperienceCardDeck() {
+        const deck = document.getElementById('experienceDeck');
+        const backdrop = document.getElementById('expSpotlightBackdrop');
+        if (!deck || !backdrop) return;
+
+        const cards = Array.from(deck.querySelectorAll('.exp-card'));
+        let activeSourceCard = null;
+        let activeSpotlight = null;
+        let isAnimating = false;
+
+        function computeDelta(originRect, targetRect) {
+          const originCx = originRect.left + originRect.width / 2;
+          const originCy = originRect.top + originRect.height / 2;
+          const targetCx = targetRect.left + targetRect.width / 2;
+          const targetCy = targetRect.top + targetRect.height / 2;
+          return {
+            dx: originCx - targetCx,
+            dy: originCy - targetCy,
+            sx: originRect.width / Math.max(1, targetRect.width),
+            sy: originRect.height / Math.max(1, targetRect.height)
+          };
+        }
+
+        function openCard(sourceCard) {
+          if (isAnimating || activeSourceCard === sourceCard) return;
+          if (activeSpotlight) closeCard(true);
+
+          isAnimating = true;
+          activeSourceCard = sourceCard;
+          const originRect = sourceCard.getBoundingClientRect();
+
+          // Clone card into spotlight modal layer
+          const clone = sourceCard.cloneNode(true);
+          clone.classList.remove('is-picked');
+          clone.classList.add('exp-spotlight-card');
+          clone.removeAttribute('tabindex');
+          clone.removeAttribute('role');
+          clone.removeAttribute('aria-label');
+
+          const hint = clone.querySelector('.exp-pick-hint');
+          if (hint) hint.remove();
+
+          const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'exp-spotlight-close';
+          closeBtn.setAttribute('aria-label', 'Close card');
+          closeBtn.innerHTML = '✕';
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeCard();
+          });
+          clone.appendChild(closeBtn);
+
+          const footerHint = document.createElement('div');
+          footerHint.className = 'exp-spotlight-footer-hint';
+          footerHint.textContent = 'Click outside or press ESC to return card';
+          const contentEl = clone.querySelector('.exp-content');
+          if (contentEl) contentEl.appendChild(footerHint);
+
+          // Place centered off-transition first to measure natural final rect
+          clone.style.transition = 'none';
+          clone.style.transform = 'translate3d(-50%, -50%, 0) scale(1)';
+          clone.style.opacity = '0';
+          document.body.appendChild(clone);
+          activeSpotlight = clone;
+
+          const targetRect = clone.getBoundingClientRect();
+          const { dx, dy, sx, sy } = computeDelta(originRect, targetRect);
+
+          // Start from exact slot inside stack
+          clone.style.transform = 'translate3d(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px), 0) scale(' + sx + ', ' + sy + ')';
+          clone.style.opacity = '0.92';
+          void clone.offsetWidth;
+
+          sourceCard.classList.add('is-picked');
+          if (window.lenis) window.lenis.stop();
+          backdrop.classList.add('is-open');
+
+          requestAnimationFrame(() => {
+            clone.style.transition = 'transform 0.54s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, box-shadow 0.5s ease';
+            clone.style.transform = 'translate3d(-50%, -50%, 0) scale(1)';
+            clone.style.opacity = '1';
+            setTimeout(() => { isAnimating = false; }, 540);
+          });
+        }
+
+        function closeCard(immediate) {
+          if (!activeSpotlight || !activeSourceCard) return;
+          if (isAnimating && !immediate) return;
+
+          const clone = activeSpotlight;
+          const sourceCard = activeSourceCard;
+          activeSpotlight = null;
+          activeSourceCard = null;
+
+          if (immediate) {
+            clone.remove();
+            sourceCard.classList.remove('is-picked');
+            backdrop.classList.remove('is-open');
+            if (window.lenis) window.lenis.start();
+            isAnimating = false;
+            return;
+          }
+
+          isAnimating = true;
+          const originRect = sourceCard.getBoundingClientRect();
+
+          // Measure current centered rect
+          clone.style.transition = 'none';
+          clone.style.transform = 'translate3d(-50%, -50%, 0) scale(1)';
+          const targetRect = clone.getBoundingClientRect();
+          const { dx, dy, sx, sy } = computeDelta(originRect, targetRect);
+          void clone.offsetWidth;
+
+          backdrop.classList.remove('is-open');
+          clone.style.transition = 'transform 0.46s cubic-bezier(0.32, 0.08, 0.24, 1), opacity 0.36s ease';
+          clone.style.transform = 'translate3d(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px), 0) scale(' + sx + ', ' + sy + ')';
+          clone.style.opacity = '0.2';
+
+          let cleaned = false;
+          const cleanup = () => {
+            if (cleaned) return;
+            cleaned = true;
+            clone.remove();
+            sourceCard.classList.remove('is-picked');
+            if (window.lenis) window.lenis.start();
+            isAnimating = false;
+          };
+
+          clone.addEventListener('transitionend', cleanup, { once: true });
+          setTimeout(cleanup, 500);
+        }
+
+        cards.forEach(card => {
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openCard(card);
+          });
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openCard(card);
+            }
+          });
+        });
+
+        // Clicking outside card (on backdrop or anywhere outside spotlight) tucks it smoothly back into stack
+        backdrop.addEventListener('click', () => closeCard());
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && activeSpotlight) {
+            closeCard();
+          }
+        });
+      }
+      initExperienceCardDeck();
 
       // ============================================================
       // 4. INSPECT ELEMENT & DEVTOOLS SHORTCUT PROTECTION
