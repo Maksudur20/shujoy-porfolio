@@ -617,21 +617,74 @@
     /* Section Headings */
     .section-head {
       text-align: center;
-      margin-bottom: 3.5rem;
+      margin-bottom: 2.3rem;
       position: relative;
     }
     .section-head .section-pill {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 700;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.9px;
       color: var(--accent-amber);
-      background: rgba(255, 70, 85, 0.1);
-      padding: 0.3rem 0.9rem;
+      background: linear-gradient(90deg, rgba(255, 70, 85, 0.12) 0%, rgba(255, 70, 85, 0.22) 50%, rgba(255, 70, 85, 0.12) 100%);
+      padding: 0.62rem 1.85rem;
       border-radius: 999px;
-      border: 1px solid rgba(255, 70, 85, 0.25);
-      margin-bottom: 0.8rem;
+      border: 1.5px solid rgba(255, 70, 85, 0.48);
+      box-shadow: 0 0 22px rgba(255, 70, 85, 0.26), inset 0 0 12px rgba(255, 70, 85, 0.12);
+      text-shadow: 0 0 12px rgba(255, 70, 85, 0.55);
+      margin-bottom: 0;
+      animation: pillBorderGlowPulse 3.2s ease-in-out infinite;
+    }
+    .section-head .section-pill::before {
+      content: '';
+      position: absolute;
+      top: -25%;
+      left: 0;
+      width: 48%;
+      height: 150%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 70, 85, 0.3) 28%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 70, 85, 0.3) 72%,
+        transparent 100%
+      );
+      filter: blur(4px);
+      pointer-events: none;
+      animation: pillGlowRightToLeft 3.2s ease-in-out infinite;
+    }
+    @keyframes pillGlowRightToLeft {
+      0% {
+        transform: translateX(260%) skewX(-22deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 1;
+      }
+      82% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(-220%) skewX(-22deg);
+        opacity: 0;
+      }
+    }
+    @keyframes pillBorderGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(255, 70, 85, 0.24), inset 0 0 10px rgba(255, 70, 85, 0.12);
+        border-color: rgba(255, 70, 85, 0.45);
+      }
+      50% {
+        box-shadow: 0 0 34px rgba(255, 70, 85, 0.55), inset 0 0 18px rgba(255, 70, 85, 0.24);
+        border-color: rgba(255, 70, 85, 0.85);
+      }
     }
     .section-head h2 {
       font-family: 'Outfit', sans-serif;
@@ -1656,7 +1709,12 @@
         font-size: 0.82rem;
       }
       .section-head {
-        margin-bottom: 2.5rem;
+        margin-bottom: 1.8rem;
+      }
+      .section-head .section-pill {
+        font-size: 0.9rem;
+        padding: 0.5rem 1.35rem;
+        letter-spacing: 1.4px;
       }
       .section-head h2 {
         font-size: 2.2rem;
@@ -3062,9 +3120,41 @@
       position: relative;
       z-index: 2;
     }
-    .three-d-container .section-head {
-      margin-bottom: 3.2rem;
+    .three-d-container .section-head,
+    .saas-explainer-container .section-head {
+      margin-bottom: 2.2rem;
       text-align: center;
+    }
+    .saas-explainer-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .saas-explainer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
+    .saas-explainer-badge {
+      background: rgba(10, 12, 18, 0.72);
+      border: 1px solid rgba(255, 70, 85, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    @media (max-width: 900px) {
+      .saas-explainer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+      }
     }
     .three-d-ambient-glow {
       position: absolute;
@@ -3118,10 +3208,13 @@
     }
     .three-d-top {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
       pointer-events: auto;
     }
     .three-d-sound-btn {
+      margin-left: auto;
       background: rgba(10, 12, 18, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(10px);
@@ -3263,7 +3356,7 @@
     
     <nav>
       <a href="#home" class="active">Home</a>
-      <a href="#memosyne-explainer">Memosyne</a>
+      <a href="#memosyne-explainer">SaaS Explainer</a>
       <a href="#three-d-video">3D Video</a>
       <a href="#projects">Projects</a>
       <a href="#before-after" style="display: none !important;">Before & After</a>
@@ -3433,27 +3526,47 @@
       </div>
     </section>
 
-    <!-- Memosyne Saas Explainer Showcase Section -->
+    <!-- SaaS Explainer Showcase Section (Memosyne + GhuriCommerce Side-by-Side) -->
     <section id="memosyne-explainer" class="three-d-video-section">
-      <div class="three-d-container">
+      <div class="saas-explainer-container">
         <div class="section-head reveal reveal-up">
           <span class="section-pill reveal reveal-down" id="memosynePillText">SAAS EXPLAINER</span>
-          <h2 class="reveal reveal-up delay-1" id="memosyneHeading">Memosyne Saas Explainer</h2>
-          <p class="reveal reveal-up delay-2" id="memosyneDescription">High-converting SaaS explainer animation crafted with dynamic UI choreography, kinetic pacing, and visual storytelling.</p>
         </div>
         <div class="three-d-ambient-glow"></div>
-        <div class="three-d-video-frame" id="memosyneVideoFrame">
-          <video id="memosyneVideoPlayer" playsinline loop muted preload="metadata" src="assets/memosyne-v2.mp4"></video>
-          <div class="three-d-overlay">
-            <div class="three-d-top">
-              <button class="three-d-sound-btn" id="memosyneSoundBtn" aria-label="Toggle Sound">
-                <svg class="icon-mute" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-                <svg class="icon-unmute" style="width:14px;height:14px;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                <span class="three-d-sound-text">Unmute</span>
-              </button>
+        <div class="saas-explainer-grid">
+          <!-- Left Video: Memosyne Saas Explainer -->
+          <div class="three-d-video-frame" id="memosyneVideoFrame">
+            <video id="memosyneVideoPlayer" playsinline loop muted preload="metadata" src="assets/memosyne-v2.mp4"></video>
+            <div class="three-d-overlay">
+              <div class="three-d-top">
+                <span class="saas-explainer-badge">Memosyne Saas Explainer</span>
+                <button class="three-d-sound-btn" id="memosyneSoundBtn" aria-label="Toggle Sound">
+                  <svg class="icon-mute" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                  <svg class="icon-unmute" style="width:14px;height:14px;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span class="three-d-sound-text">Unmute</span>
+                </button>
+              </div>
+              <div class="three-d-bottom">
+                <div class="three-d-timeline-bar" id="memosyneTimeline"><div class="three-d-timeline-fill" id="memosyneTimelineFill"></div></div>
+              </div>
             </div>
-            <div class="three-d-bottom">
-              <div class="three-d-timeline-bar" id="memosyneTimeline"><div class="three-d-timeline-fill" id="memosyneTimelineFill"></div></div>
+          </div>
+
+          <!-- Right Video: GhuriCommerce Saas Explainer -->
+          <div class="three-d-video-frame" id="ghuriVideoFrame">
+            <video id="ghuriVideoPlayer" playsinline loop muted preload="metadata" src="assets/ghuricommerce-v2.mp4"></video>
+            <div class="three-d-overlay">
+              <div class="three-d-top">
+                <span class="saas-explainer-badge">GhuriCommerce</span>
+                <button class="three-d-sound-btn" id="ghuriSoundBtn" aria-label="Toggle Sound">
+                  <svg class="icon-mute" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                  <svg class="icon-unmute" style="width:14px;height:14px;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span class="three-d-sound-text">Unmute</span>
+                </button>
+              </div>
+              <div class="three-d-bottom">
+                <div class="three-d-timeline-bar" id="ghuriTimeline"><div class="three-d-timeline-fill" id="ghuriTimelineFill"></div></div>
+              </div>
             </div>
           </div>
         </div>
@@ -3465,9 +3578,7 @@
       <div class="three-d-container">
         <div class="section-head reveal reveal-up">
           <span class="section-pill reveal reveal-down" id="threeDPillText">3D MOTION & CGI</span>
-          <h2 class="reveal reveal-up delay-1" id="threeDHeading">3D Animation & Visual Storytelling</h2>
-          <p class="reveal reveal-up delay-2" id="threeDDescription">Commercial 3D product simulation, dynamic camera pacing, and kinetic CGI visual storytelling.</p>
-        </div>
+      </div>
         <div class="three-d-ambient-glow"></div>
         <div class="three-d-video-frame" id="threeDVideoFrame">
           <video id="threeDVideoPlayer" playsinline loop muted preload="metadata" src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668958/shujoy-portfolio/z1ffnmhnxgnzfaiitvgk.mp4"></video>
@@ -3491,8 +3602,6 @@
     <section id="projects" class="carousel-section">
       <div class="section-head reveal reveal-up">
         <span class="section-pill reveal reveal-down">Portfolio Showcase</span>
-        <h2 class="reveal reveal-up delay-1">Featured Video Works</h2>
-        <p class="reveal reveal-up delay-2">Continuous autoplaying carousel — when one finishes, the next reel automatically plays. You can also drag or swipe to explore.</p>
       </div>
 
       <div class="carousel-container">
@@ -3706,8 +3815,6 @@
     <section id="before-after" class="before-after-section" style="display: none !important;">
       <div class="section-head reveal reveal-up">
         <span class="section-pill reveal reveal-down">EDIT TRANSFORMATION</span>
-        <h2 class="reveal reveal-up delay-1">Before & After Breakdown</h2>
-        <p class="reveal reveal-up delay-2">Watch the raw footage transform into a high-retention commercial cut with cinematic color grading, kinetic sound design, and precision cuts.</p>
       </div>
 
       <div class="ba-player-container reveal reveal-scale delay-2">
@@ -3771,8 +3878,6 @@
     <section id="experience" class="experience-section">
       <div class="section-head reveal reveal-up">
         <span class="section-pill reveal reveal-down">Career Journey</span>
-        <h2 class="reveal reveal-up delay-1">Work Experience</h2>
-        <p class="reveal reveal-up delay-2">Proven track record in high-impact video editing, broadcast production, and creative motion studios.</p>
       </div>
 
       <div class="experience-timeline">
@@ -3898,8 +4003,6 @@
     <section id="skills">
       <div class="section-head reveal reveal-up">
         <span class="section-pill reveal reveal-down">Toolkit & Expertise</span>
-        <h2 class="reveal reveal-up delay-1">Software & Creative Skills</h2>
-        <p class="reveal reveal-up delay-2">Industry-standard suites and techniques leveraged to bring every creative vision to life.</p>
       </div>
 
       <div class="skills-grid">
@@ -4656,6 +4759,14 @@
         soundBtnId: 'memosyneSoundBtn',
         timeFillId: 'memosyneTimelineFill',
         timelineId: 'memosyneTimeline'
+      });
+
+      initStandaloneVideoPlayer({
+        frameId: 'ghuriVideoFrame',
+        videoId: 'ghuriVideoPlayer',
+        soundBtnId: 'ghuriSoundBtn',
+        timeFillId: 'ghuriTimelineFill',
+        timelineId: 'ghuriTimeline'
       });
 
       initStandaloneVideoPlayer({
