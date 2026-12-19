@@ -228,13 +228,14 @@
       transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
-      gap: 1.55rem;
+      gap: clamp(0.85rem, 1.3vw, 1.45rem);
     }
     nav a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 500;
+      white-space: nowrap;
       transition: color 0.25s, transform 0.2s;
       position: relative;
     }
@@ -1284,6 +1285,7 @@
     /* Carousel Pagination Dots */
     .carousel-dots {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
       gap: 0.6rem;
@@ -1865,8 +1867,10 @@
     /* ============================================================ */
     /* ULTRA-SMOOTH MOBILE & TABLET RESPONSIVE SYSTEM               */
     /* ============================================================ */
-    @media (max-width: 900px) {
+    @media (max-width: 1080px) {
       nav { display: none; }
+    }
+    @media (max-width: 900px) {
       header {
         padding: 0.85rem 5%;
       }
@@ -3515,6 +3519,7 @@
       <a href="#home" class="active">Home</a>
       <a href="#memosyne-explainer">SaaS Explainer</a>
       <a href="#three-d-video">3D Video</a>
+      <a href="#client-works">Client Works</a>
       <a href="#projects">Projects</a>
       <a href="#before-after" style="display: none !important;">Before & After</a>
       <a href="#experience">Experience</a>
@@ -3767,6 +3772,174 @@
               <div class="three-d-timeline-bar" id="threeDTimeline"><div class="three-d-timeline-fill" id="threeDTimelineFill"></div></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Client Works Section (Placed between 3D Video & Portfolio Showcase) -->
+    <section id="client-works" class="carousel-section">
+      <div class="section-head reveal reveal-up">
+        <span class="section-pill reveal reveal-down" id="clientWorksPillText">SELECTED CLIENT WORKS</span>
+      </div>
+
+      <div class="carousel-container">
+        <div class="carousel-viewport reveal reveal-scale delay-2" id="clientWorksViewport">
+          <div class="carousel-track" id="clientWorksTrack">
+            <!-- Client Work 1: Staxen Dental Reel -->
+            <div class="video-card active is-portrait" data-index="0">
+              <div class="video-frame">
+                <video src="assets/content/staxen-dental-reel.mp4" poster="assets/content/staxen-dental-reel.jpg" playsinline muted preload="metadata"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 2: Islamic Home Finance Podcast -->
+            <div class="video-card is-landscape" data-index="1">
+              <div class="video-frame">
+                <video src="assets/content/islamic-home-finance-podcast.mp4" poster="assets/content/islamic-home-finance-podcast.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 3: Rooted & Rising Reel -->
+            <div class="video-card is-portrait" data-index="2">
+              <div class="video-frame">
+                <video src="assets/content/rooted-and-rising-reel.mp4" poster="assets/content/rooted-and-rising-reel.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 4: Insurance Hook -->
+            <div class="video-card is-landscape" data-index="3">
+              <div class="video-frame">
+                <video src="assets/content/insurance-hook.mp4" poster="assets/content/insurance-hook.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 5: Trisha Reel 02 -->
+            <div class="video-card is-portrait" data-index="4">
+              <div class="video-frame">
+                <video src="assets/content/trisha-reel-02.mp4" poster="assets/content/trisha-reel-02.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 6: Desh & Garry Podcast Hook -->
+            <div class="video-card is-landscape" data-index="5">
+              <div class="video-frame">
+                <video src="assets/content/desh-garry-podcast-hook.mp4" poster="assets/content/desh-garry-podcast-hook.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 7: Podcast Reel 01 -->
+            <div class="video-card is-portrait" data-index="6">
+              <div class="video-frame">
+                <video src="assets/content/podcast-reel-01.mp4" poster="assets/content/podcast-reel-01.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 8: Soulful Podcast Hook -->
+            <div class="video-card is-landscape" data-index="7">
+              <div class="video-frame">
+                <video src="assets/content/soulful-podcast-hook.mp4" poster="assets/content/soulful-podcast-hook.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 9: Draft Erin -->
+            <div class="video-card is-landscape" data-index="8">
+              <div class="video-frame">
+                <video src="assets/content/draft-erin.mp4" poster="assets/content/draft-erin.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Client Work 10: Trey Hook -->
+            <div class="video-card is-landscape" data-index="9">
+              <div class="video-frame">
+                <video src="assets/content/trey-hook.mp4" poster="assets/content/trey-hook.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dot Indicators -->
+        <div class="carousel-dots reveal reveal-up delay-3" id="clientWorksDots">
+          <!-- Populated dynamically via JS -->
         </div>
       </div>
     </section>
@@ -4883,7 +5056,7 @@
         }
       }
 
-      // 1. SaaS Explainer Carousel (Memosyne & GhuriCommerce)
+      // 1. SaaS Explainer Carousel (Memosyne, GhuriCommerce & Firefly AI)
       createCarouselController({
         sectionId: 'memosyne-explainer',
         viewportId: 'saasExplainerViewport',
@@ -4891,7 +5064,15 @@
         dotsId: 'saasExplainerDots'
       });
 
-      // 2. Portfolio Featured Works Carousel
+      // 2. Selected Client Works Carousel (10 Company & Client Videos)
+      createCarouselController({
+        sectionId: 'client-works',
+        viewportId: 'clientWorksViewport',
+        trackId: 'clientWorksTrack',
+        dotsId: 'clientWorksDots'
+      });
+
+      // 3. Portfolio Featured Works Carousel
       function initPortfolioCarousel() {
         createCarouselController({
           sectionId: 'projects',
