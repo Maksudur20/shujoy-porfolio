@@ -3120,41 +3120,9 @@
       position: relative;
       z-index: 2;
     }
-    .three-d-container .section-head,
-    .saas-explainer-container .section-head {
+    .three-d-container .section-head {
       margin-bottom: 2.2rem;
       text-align: center;
-    }
-    .saas-explainer-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-    .saas-explainer-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.8rem;
-      position: relative;
-      z-index: 1;
-    }
-    .saas-explainer-badge {
-      background: rgba(10, 12, 18, 0.72);
-      border: 1px solid rgba(255, 70, 85, 0.38);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #fff;
-      padding: 0.38rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-    @media (max-width: 900px) {
-      .saas-explainer-grid {
-        grid-template-columns: 1fr;
-        gap: 1.4rem;
-      }
     }
     .three-d-ambient-glow {
       position: absolute;
@@ -3208,13 +3176,10 @@
     }
     .three-d-top {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
+      justify-content: flex-end;
       pointer-events: auto;
     }
     .three-d-sound-btn {
-      margin-left: auto;
       background: rgba(10, 12, 18, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(10px);
@@ -3526,49 +3491,50 @@
       </div>
     </section>
 
-    <!-- SaaS Explainer Showcase Section (Memosyne + GhuriCommerce Side-by-Side) -->
-    <section id="memosyne-explainer" class="three-d-video-section">
-      <div class="saas-explainer-container">
-        <div class="section-head reveal reveal-up">
-          <span class="section-pill reveal reveal-down" id="memosynePillText">SAAS EXPLAINER</span>
-        </div>
-        <div class="three-d-ambient-glow"></div>
-        <div class="saas-explainer-grid">
-          <!-- Left Video: Memosyne Saas Explainer -->
-          <div class="three-d-video-frame" id="memosyneVideoFrame">
-            <video id="memosyneVideoPlayer" playsinline loop muted preload="metadata" src="assets/memosyne-v2.mp4"></video>
-            <div class="three-d-overlay">
-              <div class="three-d-top">
-                <span class="saas-explainer-badge">Memosyne Saas Explainer</span>
-                <button class="three-d-sound-btn" id="memosyneSoundBtn" aria-label="Toggle Sound">
-                  <svg class="icon-mute" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-                  <svg class="icon-unmute" style="width:14px;height:14px;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  <span class="three-d-sound-text">Unmute</span>
-                </button>
-              </div>
-              <div class="three-d-bottom">
-                <div class="three-d-timeline-bar" id="memosyneTimeline"><div class="three-d-timeline-fill" id="memosyneTimelineFill"></div></div>
-              </div>
-            </div>
-          </div>
+    <!-- SaaS Explainer Interactive Video Carousel Section -->
+    <section id="memosyne-explainer" class="carousel-section">
+      <div class="section-head reveal reveal-up">
+        <span class="section-pill reveal reveal-down" id="memosynePillText">SAAS EXPLAINER</span>
+      </div>
 
-          <!-- Right Video: GhuriCommerce Saas Explainer -->
-          <div class="three-d-video-frame" id="ghuriVideoFrame">
-            <video id="ghuriVideoPlayer" playsinline loop muted preload="metadata" src="assets/ghuricommerce-v2.mp4"></video>
-            <div class="three-d-overlay">
-              <div class="three-d-top">
-                <span class="saas-explainer-badge">GhuriCommerce</span>
-                <button class="three-d-sound-btn" id="ghuriSoundBtn" aria-label="Toggle Sound">
-                  <svg class="icon-mute" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-                  <svg class="icon-unmute" style="width:14px;height:14px;display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  <span class="three-d-sound-text">Unmute</span>
-                </button>
+      <div class="carousel-container">
+        <div class="carousel-viewport reveal reveal-scale delay-2" id="saasExplainerViewport">
+          <div class="carousel-track" id="saasExplainerTrack">
+            <!-- SaaS Video 1: Memosyne v2 -->
+            <div class="video-card active is-landscape" data-index="0">
+              <div class="video-frame">
+                <video src="assets/memosyne-v2.mp4" playsinline muted preload="metadata"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
               </div>
-              <div class="three-d-bottom">
-                <div class="three-d-timeline-bar" id="ghuriTimeline"><div class="three-d-timeline-fill" id="ghuriTimelineFill"></div></div>
+            </div>
+
+            <!-- SaaS Video 2: GhuriCommerce v2 -->
+            <div class="video-card is-landscape" data-index="1">
+              <div class="video-frame">
+                <video src="assets/ghuricommerce-v2.mp4" playsinline muted preload="metadata"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- Dot Indicators -->
+        <div class="carousel-dots reveal reveal-up delay-3" id="saasExplainerDots">
+          <!-- Populated dynamically via JS -->
         </div>
       </div>
     </section>
@@ -4432,27 +4398,26 @@
       }
 
       // ============================================================
-      // PORTFOLIO FEATURED WORKS CAROUSEL CONTROLLER
+      // REUSABLE INTERACTIVE VIDEO CAROUSEL CONTROLLER
       // ============================================================
-      let isGlobalMuted = true;
-      let isDragging = false;
-      let startPos = 0;
-      let currentTranslate = 0;
-      let prevTranslate = 0;
-      let currentIndex = 0;
-
-      function initPortfolioCarousel() {
-        const track = document.getElementById('carouselTrack');
-        const viewport = document.getElementById('carouselViewport');
-        const dotsContainer = document.getElementById('carouselDots');
-        const currentSlideDisplay = document.getElementById('currentSlideDisplay');
+      /**
+       * Creates an isolated auto-advancing, swipeable, sound-controlled video carousel
+       * for any section matching the .carousel-viewport / .carousel-track layout.
+       */
+      function createCarouselController({ sectionId, viewportId, trackId, dotsId, prevBtnId, nextBtnId, slideDisplayId }) {
+        const track = document.getElementById(trackId);
+        const viewport = document.getElementById(viewportId);
+        const dotsContainer = document.getElementById(dotsId);
+        const slideDisplay = slideDisplayId ? document.getElementById(slideDisplayId) : null;
         if (!track || !viewport) return;
 
         const cards = Array.from(track.querySelectorAll('.video-card'));
         if (cards.length === 0) return;
 
-        // Reset index bounds
-        if (currentIndex >= cards.length) currentIndex = 0;
+        let isMuted = true;
+        let isDragging = false;
+        let currentTranslate = 0;
+        let currentIndex = 0;
 
         // Build pagination dots
         if (dotsContainer) {
@@ -4460,10 +4425,10 @@
           cards.forEach((_, idx) => {
             const dot = document.createElement('div');
             dot.className = 'dot-pill ' + (idx === currentIndex ? 'active' : '');
-            dot.onclick = (e) => {
+            dot.addEventListener('click', (e) => {
               e.stopPropagation();
               goToSlide(idx);
-            };
+            });
             dotsContainer.appendChild(dot);
           });
         }
@@ -4480,20 +4445,19 @@
 
           track.style.transform = 'translateX(' + targetOffset + 'px)';
           currentTranslate = targetOffset;
-          prevTranslate = targetOffset;
 
           cards.forEach((card, idx) => {
             const video = card.querySelector('video');
             if (idx === currentIndex) {
               card.classList.add('active');
               if (video) {
-                video.muted = isGlobalMuted;
+                video.muted = isMuted;
                 video.play().catch(() => {});
               }
               const activeSoundBtn = card.querySelector('.sound-toggle-btn');
               if (activeSoundBtn) {
-                activeSoundBtn.classList.toggle('is-unmuted', !isGlobalMuted);
-                activeSoundBtn.textContent = isGlobalMuted ? '🔊 Unmute' : '🔇 Mute';
+                activeSoundBtn.classList.toggle('is-unmuted', !isMuted);
+                activeSoundBtn.textContent = isMuted ? '🔊 Unmute' : '🔇 Mute';
               }
             } else {
               card.classList.remove('active');
@@ -4507,8 +4471,8 @@
           dots.forEach((dot, idx) => {
             dot.classList.toggle('active', idx === currentIndex);
           });
-          if (currentSlideDisplay) {
-            currentSlideDisplay.textContent = String(currentIndex + 1).padStart(2, '0');
+          if (slideDisplay) {
+            slideDisplay.textContent = String(currentIndex + 1).padStart(2, '0');
           }
         }
 
@@ -4526,47 +4490,49 @@
         function nextSlide() { goToSlide(currentIndex + 1); }
         function prevSlide() { goToSlide(currentIndex - 1); }
 
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        if (prevBtn) {
-          prevBtn.onclick = (e) => { e.stopPropagation(); prevSlide(); };
-        }
-        if (nextBtn) {
-          nextBtn.onclick = (e) => { e.stopPropagation(); nextSlide(); };
-        }
+        const prevBtn = prevBtnId ? document.getElementById(prevBtnId) : null;
+        const nextBtn = nextBtnId ? document.getElementById(nextBtnId) : null;
+        if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevSlide(); });
+        if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextSlide(); });
 
-        // Attach listeners to all video cards
         cards.forEach((card, idx) => {
           const video = card.querySelector('video');
           const soundBtn = card.querySelector('.sound-toggle-btn');
-          const progressBar = card.querySelector('.video-progress-fill');
+          const progressTrack = card.querySelector('.video-progress-bar');
+          const progressFill = card.querySelector('.video-progress-fill');
 
           if (video) {
-            video.onended = () => {
-              if (idx === currentIndex) {
-                nextSlide();
+            video.addEventListener('ended', () => {
+              if (idx === currentIndex) nextSlide();
+            });
+            video.addEventListener('timeupdate', () => {
+              if (video.duration && progressFill) {
+                progressFill.style.width = ((video.currentTime / video.duration) * 100) + '%';
               }
-            };
+            });
+          }
 
-            video.ontimeupdate = () => {
-              if (video.duration && progressBar) {
-                const pct = (video.currentTime / video.duration) * 100;
-                progressBar.style.width = pct + '%';
-              }
-            };
+          if (progressTrack && video) {
+            progressTrack.addEventListener('click', (e) => {
+              e.stopPropagation();
+              if (idx !== currentIndex || !video.duration) return;
+              const rect = progressTrack.getBoundingClientRect();
+              const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+              video.currentTime = pct * video.duration;
+            });
           }
 
           if (soundBtn) {
-            soundBtn.onclick = (e) => {
+            soundBtn.addEventListener('click', (e) => {
               e.stopPropagation();
-              isGlobalMuted = !isGlobalMuted;
+              isMuted = !isMuted;
               cards.forEach(c => {
                 const v = c.querySelector('video');
                 const b = c.querySelector('.sound-toggle-btn');
-                if (v) v.muted = isGlobalMuted;
+                if (v) v.muted = isMuted;
                 if (b) {
-                  b.classList.toggle('is-unmuted', !isGlobalMuted);
-                  b.textContent = isGlobalMuted ? '🔊 Unmute' : '🔇 Mute';
+                  b.classList.toggle('is-unmuted', !isMuted);
+                  b.textContent = isMuted ? '🔊 Unmute' : '🔇 Mute';
                 }
               });
               const activeCard = cards[currentIndex];
@@ -4574,29 +4540,29 @@
                 const v = activeCard.querySelector('video');
                 if (v && v.paused) v.play().catch(() => {});
               }
-            };
+            });
           }
 
-          // Card click: switch to slide if inactive; if already active, never stop!
-          card.onclick = (e) => {
+          // Switch to clicked inactive card; keep active card playing if clicked
+          card.addEventListener('click', (e) => {
             if (isDragging) return;
-            if (e.target.closest('.sound-toggle-btn')) return;
+            if (e.target.closest('.sound-toggle-btn') || e.target.closest('.video-progress-bar')) return;
             if (idx !== currentIndex) {
               goToSlide(idx);
-            } else {
-              if (video && video.paused) {
-                video.play().catch(() => {});
-              }
+            } else if (video && video.paused) {
+              video.play().catch(() => {});
             }
-          };
+          });
         });
 
-        // Drag handlers
+        // Drag / swipe handlers scoped without clobbering sibling carousels
         let startX = 0;
         let movedX = 0;
 
         function onTouchStart(e) {
-          if (e.target.closest('.sound-toggle-btn') || e.target.closest('.dot-pill') || e.target.closest('#prevBtn') || e.target.closest('#nextBtn')) return;
+          if (e.target.closest('.sound-toggle-btn') || e.target.closest('.video-progress-bar') || e.target.closest('.dot-pill')) return;
+          if (prevBtnId && e.target.closest('#' + prevBtnId)) return;
+          if (nextBtnId && e.target.closest('#' + nextBtnId)) return;
           isDragging = true;
           startX = e.type.includes('mouse') ? e.pageX : e.touches[0].clientX;
           viewport.classList.add('is-dragging');
@@ -4625,25 +4591,21 @@
           movedX = 0;
         }
 
-        viewport.onmousedown = onTouchStart;
-        window.onmousemove = onTouchMove;
-        window.onmouseup = onTouchEnd;
+        viewport.addEventListener('mousedown', onTouchStart);
+        window.addEventListener('mousemove', onTouchMove);
+        window.addEventListener('mouseup', onTouchEnd);
 
-        viewport.ontouchstart = onTouchStart;
-        viewport.ontouchmove = onTouchMove;
-        viewport.ontouchend = onTouchEnd;
+        viewport.addEventListener('touchstart', onTouchStart, { passive: true });
+        viewport.addEventListener('touchmove', onTouchMove, { passive: true });
+        viewport.addEventListener('touchend', onTouchEnd);
 
-        window.onresize = () => updateCarouselPosition();
+        window.addEventListener('resize', updateCarouselPosition);
 
-        // Initial alignment & playback trigger
-        setTimeout(() => {
-          updateCarouselPosition();
-        }, 120);
+        setTimeout(updateCarouselPosition, 120);
 
-        // Section visibility auto-play
-        const projectsSectionEl = document.getElementById('projects');
-        if (projectsSectionEl && 'IntersectionObserver' in window) {
-          const projScrollObserver = new IntersectionObserver((entries) => {
+        const sectionEl = document.getElementById(sectionId);
+        if (sectionEl && 'IntersectionObserver' in window) {
+          const scrollObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
               if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
                 cards.forEach(c => {
@@ -4658,28 +4620,43 @@
                 if (activeC) {
                   const v = activeC.querySelector('video');
                   if (v) {
-                    v.muted = isGlobalMuted;
+                    v.muted = isMuted;
                     v.play().catch(() => {});
                   }
                 }
               }
             });
           }, { threshold: [0, 0.15] });
-          projScrollObserver.observe(projectsSectionEl);
+          scrollObserver.observe(sectionEl);
         }
       }
 
+      // 1. SaaS Explainer Carousel (Memosyne & GhuriCommerce)
+      createCarouselController({
+        sectionId: 'memosyne-explainer',
+        viewportId: 'saasExplainerViewport',
+        trackId: 'saasExplainerTrack',
+        dotsId: 'saasExplainerDots'
+      });
+
+      // 2. Portfolio Featured Works Carousel
+      function initPortfolioCarousel() {
+        createCarouselController({
+          sectionId: 'projects',
+          viewportId: 'carouselViewport',
+          trackId: 'carouselTrack',
+          dotsId: 'carouselDots',
+          prevBtnId: 'prevBtn',
+          nextBtnId: 'nextBtn',
+          slideDisplayId: 'currentSlideDisplay'
+        });
+      }
       window.initPortfolioCarousel = initPortfolioCarousel;
       initPortfolioCarousel();
 
-      
       // ============================================================
-      // STANDALONE VIDEO SHOWCASE PLAYER INTERACTIVITY
+      // STANDALONE VIDEO SHOWCASE PLAYER INTERACTIVITY (3D Video)
       // ============================================================
-      /**
-       * Binds scroll autoplay, loop protection, mute toggle, and timeline scrubbing
-       * for standalone video showcase sections (Memosyne SaaS Explainer & 3D Video).
-       */
       function initStandaloneVideoPlayer({ frameId, videoId, soundBtnId, timeFillId, timelineId }) {
         const frame = document.getElementById(frameId);
         const video = document.getElementById(videoId);
@@ -4691,7 +4668,6 @@
         let isMuted = true;
         video.muted = true;
 
-        // Autoplay when visible in viewport, pause & mute when scrolled away
         const obs = new IntersectionObserver((entries) => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -4727,8 +4703,7 @@
 
         video.addEventListener('timeupdate', () => {
           if (timeFill && video.duration) {
-            const pct = (video.currentTime / video.duration) * 100;
-            timeFill.style.width = pct + '%';
+            timeFill.style.width = ((video.currentTime / video.duration) * 100) + '%';
           }
         });
 
@@ -4745,29 +4720,12 @@
 
         frame.addEventListener('click', (e) => {
           if (e.target.closest('#' + soundBtnId) || e.target.closest('#' + timelineId)) return;
-          // Never stop on click! If paused, resume; if playing, keep playing.
           if (video.paused) {
             video.play().catch(() => {});
             frame.classList.remove('is-paused');
           }
         });
       }
-
-      initStandaloneVideoPlayer({
-        frameId: 'memosyneVideoFrame',
-        videoId: 'memosyneVideoPlayer',
-        soundBtnId: 'memosyneSoundBtn',
-        timeFillId: 'memosyneTimelineFill',
-        timelineId: 'memosyneTimeline'
-      });
-
-      initStandaloneVideoPlayer({
-        frameId: 'ghuriVideoFrame',
-        videoId: 'ghuriVideoPlayer',
-        soundBtnId: 'ghuriSoundBtn',
-        timeFillId: 'ghuriTimelineFill',
-        timelineId: 'ghuriTimeline'
-      });
 
       initStandaloneVideoPlayer({
         frameId: 'threeDVideoFrame',
