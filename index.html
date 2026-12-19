@@ -4100,14 +4100,20 @@
         <span class="section-pill reveal reveal-down">Portfolio Showcase</span>
       </div>
 
+      <div class="client-category-tabs reveal reveal-up delay-1" id="portfolioCategoryTabs" role="tablist" aria-label="Portfolio Showcase Categories">
+        <button type="button" class="client-cat-pill is-active" data-category="horizontal" role="tab" aria-selected="true">Horizontal</button>
+        <button type="button" class="client-cat-pill" data-category="vertical" role="tab" aria-selected="false">Vertical</button>
+      </div>
+
       <div class="carousel-container">
 
         <!-- Carousel Viewport & Track -->
         <div class="carousel-viewport reveal reveal-scale delay-3" id="carouselViewport">
           <div class="carousel-track" id="carouselTrack">
 
-            <!-- Video 1 (Landscape 16:9) -->
-            <div class="video-card active is-landscape" data-index="0">
+            <!-- HORIZONTAL (Landscape 16:9) -->
+            <!-- Horizontal 1 -->
+            <div class="video-card active is-landscape" data-category="horizontal" data-index="0">
               <div class="video-frame">
                 <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668955/shujoy-portfolio/l806eyqktjdlrrfiqeux.mp4" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -4130,32 +4136,8 @@
               </div>
             </div>
 
-            <!-- Video 2 (Portrait 9:16) -->
-            <div class="video-card  is-portrait" data-index="1">
-              <div class="video-frame">
-                <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668967/shujoy-portfolio/sdqbwp4txoepxewz1un1.mp4" playsinline muted preload="metadata"></video>
-                <div class="video-overlay-controls">
-                  <div class="top-controls">
-                    <span class="video-badge">Agency Project</span>
-                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
-                  </div>
-                  <div class="center-play-trigger" title="Play / Pause">▶</div>
-                  <div class="bottom-timeline-scrub">
-                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
-                  </div>
-                </div>
-              </div>
-              <div class="video-card-info">
-                <div>
-                  <h3>Creative Agency Commercial</h3>
-                  <span>Cinex & The Blind Men</span>
-                </div>
-                <div class="card-tag">VFX & Grading</div>
-              </div>
-            </div>
-
-            <!-- Video 3 (Landscape 16:9) -->
-            <div class="video-card  is-landscape" data-index="2">
+            <!-- Horizontal 2 -->
+            <div class="video-card is-landscape" data-category="horizontal" data-index="1">
               <div class="video-frame">
                 <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668965/shujoy-portfolio/hr9lo4qh38aytpuvxu8b.mp4" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -4178,32 +4160,8 @@
               </div>
             </div>
 
-            <!-- Video 4 (Portrait 9:16) -->
-            <div class="video-card  is-portrait" data-index="3">
-              <div class="video-frame">
-                <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668964/shujoy-portfolio/fg8ajptgcom9kkwujvhr.mp4" playsinline muted preload="metadata"></video>
-                <div class="video-overlay-controls">
-                  <div class="top-controls">
-                    <span class="video-badge">Narrative Cut</span>
-                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
-                  </div>
-                  <div class="center-play-trigger" title="Play / Pause">▶</div>
-                  <div class="bottom-timeline-scrub">
-                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
-                  </div>
-                </div>
-              </div>
-              <div class="video-card-info">
-                <div>
-                  <h3>Sound Design & Audio Sync</h3>
-                  <span>Multi-Track Precision</span>
-                </div>
-                <div class="card-tag">Sound Design</div>
-              </div>
-            </div>
-
-            <!-- Video 5 (Landscape 16:9) -->
-            <div class="video-card  is-landscape" data-index="4">
+            <!-- Horizontal 3 -->
+            <div class="video-card is-landscape" data-category="horizontal" data-index="2">
               <div class="video-frame">
                 <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668962/shujoy-portfolio/msv2xdx4peqcdh9zueqr.mp4" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -4226,8 +4184,8 @@
               </div>
             </div>
 
-            <!-- Video 6 (Landscape 16:9) -->
-            <div class="video-card  is-landscape" data-index="5">
+            <!-- Horizontal 4 -->
+            <div class="video-card is-landscape" data-category="horizontal" data-index="3">
               <div class="video-frame">
                 <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668960/shujoy-portfolio/ucgws1dyab4xrxg8gpae.mp4" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -4250,8 +4208,57 @@
               </div>
             </div>
 
-            <!-- Video 7 (Portrait 9:16) -->
-            <div class="video-card  is-portrait" data-index="6">
+            <!-- VERTICAL (Portrait 9:16) -->
+            <!-- Vertical 1 -->
+            <div class="video-card is-portrait" data-category="vertical" data-index="4" style="display: none;">
+              <div class="video-frame">
+                <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668967/shujoy-portfolio/sdqbwp4txoepxewz1un1.mp4" playsinline muted preload="metadata"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <span class="video-badge">Agency Project</span>
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="center-play-trigger" title="Play / Pause">▶</div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="video-card-info">
+                <div>
+                  <h3>Creative Agency Commercial</h3>
+                  <span>Cinex & The Blind Men</span>
+                </div>
+                <div class="card-tag">VFX & Grading</div>
+              </div>
+            </div>
+
+            <!-- Vertical 2 -->
+            <div class="video-card is-portrait" data-category="vertical" data-index="5" style="display: none;">
+              <div class="video-frame">
+                <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668964/shujoy-portfolio/fg8ajptgcom9kkwujvhr.mp4" playsinline muted preload="metadata"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <span class="video-badge">Narrative Cut</span>
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="center-play-trigger" title="Play / Pause">▶</div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="video-card-info">
+                <div>
+                  <h3>Sound Design & Audio Sync</h3>
+                  <span>Multi-Track Precision</span>
+                </div>
+                <div class="card-tag">Sound Design</div>
+              </div>
+            </div>
+
+            <!-- Vertical 3 -->
+            <div class="video-card is-portrait" data-category="vertical" data-index="6" style="display: none;">
               <div class="video-frame">
                 <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668959/shujoy-portfolio/e6vsgekufsxgsp6cbbjm.mp4" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -4274,8 +4281,8 @@
               </div>
             </div>
 
-            <!-- Video 8 (Portrait 9:16) -->
-            <div class="video-card  is-portrait" data-index="7">
+            <!-- Vertical 4 -->
+            <div class="video-card is-portrait" data-category="vertical" data-index="7" style="display: none;">
               <div class="video-frame">
                 <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792668956/shujoy-portfolio/lrqxutdce9wfzb7xzs0y.mp4" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -5291,7 +5298,7 @@
         initialCategory: 'podcast'
       });
 
-      // 3. Portfolio Featured Works Carousel
+      // 3. Portfolio Featured Works Carousel (Categorized: Horizontal & Vertical)
       function initPortfolioCarousel() {
         createCarouselController({
           sectionId: 'projects',
@@ -5300,7 +5307,9 @@
           dotsId: 'carouselDots',
           prevBtnId: 'prevBtn',
           nextBtnId: 'nextBtn',
-          slideDisplayId: 'currentSlideDisplay'
+          slideDisplayId: 'currentSlideDisplay',
+          categoryTabsId: 'portfolioCategoryTabs',
+          initialCategory: 'horizontal'
         });
       }
       window.initPortfolioCarousel = initPortfolioCarousel;
