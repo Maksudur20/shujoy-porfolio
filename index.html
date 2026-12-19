@@ -916,6 +916,70 @@
       box-shadow: 0 0 15px rgba(255, 70, 85, 0.4);
     }
 
+    /* Carousel Stage & Side Navigation Arrows */
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+    }
+    .carousel-side-arrow {
+      position: absolute;
+      top: calc(50% - 4px);
+      transform: translateY(-50%);
+      z-index: 28;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(12, 14, 21, 0.82);
+      border: 1.5px solid rgba(255, 70, 85, 0.42);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 70, 85, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      pointer-events: auto;
+      user-select: none;
+    }
+    .carousel-side-arrow.prev { left: 16px; }
+    .carousel-side-arrow.next { right: 16px; }
+    .carousel-side-arrow svg {
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .carousel-side-arrow:hover {
+      background: rgba(255, 70, 85, 0.22);
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+      transform: translateY(-50%) scale(1.08);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 70, 85, 0.5), inset 0 0 12px rgba(255, 70, 85, 0.22);
+    }
+    .carousel-side-arrow.prev:hover svg {
+      transform: translateX(-2px);
+    }
+    .carousel-side-arrow.next:hover svg {
+      transform: translateX(2px);
+    }
+    .carousel-side-arrow:active {
+      transform: translateY(-50%) scale(0.96);
+    }
+    @media (max-width: 768px) {
+      .carousel-side-arrow {
+        width: 40px;
+        height: 40px;
+      }
+      .carousel-side-arrow svg {
+        width: 18px;
+        height: 18px;
+      }
+      .carousel-side-arrow.prev { left: 6px; }
+      .carousel-side-arrow.next { right: 6px; }
+    }
+
     /* Carousel Track Wrapper */
     .carousel-viewport {
       position: relative;
@@ -3832,7 +3896,12 @@
       </div>
 
       <div class="carousel-container">
-        <div class="carousel-viewport reveal reveal-scale delay-2" id="saasExplainerViewport">
+        <div class="carousel-stage">
+          <button type="button" class="carousel-side-arrow prev" id="saasPrevArrow" aria-label="Previous SaaS Explainer Video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="carousel-viewport reveal reveal-scale delay-2" id="saasExplainerViewport">
           <div class="carousel-track" id="saasExplainerTrack">
             <!-- SaaS Video 1: Memosyne v2 -->
             <div class="video-card active is-landscape" data-index="0">
@@ -3879,6 +3948,11 @@
               </div>
             </div>
           </div>
+          </div>
+
+          <button type="button" class="carousel-side-arrow next" id="saasNextArrow" aria-label="Next SaaS Explainer Video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
 
         <!-- Dot Indicators -->
@@ -3930,7 +4004,12 @@
       </div>
 
       <div class="carousel-container">
-        <div class="carousel-viewport reveal reveal-scale delay-2" id="clientWorksViewport">
+        <div class="carousel-stage">
+          <button type="button" class="carousel-side-arrow prev" id="clientPrevArrow" aria-label="Previous Client Work Video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="carousel-viewport reveal reveal-scale delay-2" id="clientWorksViewport">
           <div class="carousel-track" id="clientWorksTrack">
             <!-- PODCAST (1-4) -->
             <!-- Podcast 1: Desh & Garry Podcast Hook -->
@@ -4085,6 +4164,11 @@
               </div>
             </div>
           </div>
+          </div>
+
+          <button type="button" class="carousel-side-arrow next" id="clientNextArrow" aria-label="Next Client Work Video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
 
         <!-- Dot Indicators -->
@@ -4094,21 +4178,28 @@
       </div>
     </section>
 
-    <!-- Featured Projects: Continuous Auto-Playing Video Carousel -->
+    <!-- Leisure Activities: Continuous Auto-Playing Video Carousel -->
     <section id="projects" class="carousel-section">
-      <div class="section-head reveal reveal-up">
-        <span class="section-pill reveal reveal-down">Portfolio Showcase</span>
+      <div class="client-works-heading-wrap reveal reveal-up">
+        <h2 class="client-works-title">
+          <span class="cw-main">Leisure</span> <span class="cw-secondary">Activities</span>
+        </h2>
+        <div class="client-works-glow-line" aria-hidden="true"></div>
       </div>
 
-      <div class="client-category-tabs reveal reveal-up delay-1" id="portfolioCategoryTabs" role="tablist" aria-label="Portfolio Showcase Categories">
+      <div class="client-category-tabs reveal reveal-up delay-1" id="portfolioCategoryTabs" role="tablist" aria-label="Leisure Activities Categories">
         <button type="button" class="client-cat-pill is-active" data-category="horizontal" role="tab" aria-selected="true">Horizontal</button>
         <button type="button" class="client-cat-pill" data-category="vertical" role="tab" aria-selected="false">Vertical</button>
       </div>
 
       <div class="carousel-container">
+        <div class="carousel-stage">
+          <button type="button" class="carousel-side-arrow prev" id="prevBtn" aria-label="Previous Leisure Activity Video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
 
-        <!-- Carousel Viewport & Track -->
-        <div class="carousel-viewport reveal reveal-scale delay-3" id="carouselViewport">
+          <!-- Carousel Viewport & Track -->
+          <div class="carousel-viewport reveal reveal-scale delay-3" id="carouselViewport">
           <div class="carousel-track" id="carouselTrack">
 
             <!-- HORIZONTAL (Landscape 16:9) -->
@@ -4305,6 +4396,11 @@
               </div>
             </div>
           </div>
+          </div>
+
+          <button type="button" class="carousel-side-arrow next" id="nextBtn" aria-label="Next Leisure Activity Video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
 
         <!-- Dot Indicators -->
@@ -5285,7 +5381,9 @@
         sectionId: 'memosyne-explainer',
         viewportId: 'saasExplainerViewport',
         trackId: 'saasExplainerTrack',
-        dotsId: 'saasExplainerDots'
+        dotsId: 'saasExplainerDots',
+        prevBtnId: 'saasPrevArrow',
+        nextBtnId: 'saasNextArrow'
       });
 
       // 2. Selected Client Works Carousel (Categorized: Podcast -> YouTube Video -> Reels)
@@ -5294,6 +5392,8 @@
         viewportId: 'clientWorksViewport',
         trackId: 'clientWorksTrack',
         dotsId: 'clientWorksDots',
+        prevBtnId: 'clientPrevArrow',
+        nextBtnId: 'clientNextArrow',
         categoryTabsId: 'clientCategoryTabs',
         initialCategory: 'podcast'
       });
@@ -5660,7 +5760,7 @@
           const el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement ? e.target.parentElement : null);
           const videoTarget = el && el.closest ? el.closest('video, .video-card, .saas-card, .video-frame, .ba-video-frame, .carousel-track, .saas-3d-stage, .ba-container') : null;
           // Interactive link & button detection (including video sound buttons & controls)
-          const isInteractive = el && el.closest ? el.closest('a, button, input[type="submit"], input[type="button"], .btn, .dot-pill, .client-cat-pill, .sound-toggle-btn, .hero-sound-btn, .ba-sound-btn, .video-progress-bar, .software-card, .exp-card, .exp-spotlight-close, .discipline-tag, .faq-item, .contact-card, .tab-btn, .service-card, .filter-btn, [role="button"], .carousel-arrow, .floating-home-btn, .social-icon-btn, .stat-badge') : null;
+          const isInteractive = el && el.closest ? el.closest('a, button, input[type="submit"], input[type="button"], .btn, .dot-pill, .client-cat-pill, .sound-toggle-btn, .hero-sound-btn, .ba-sound-btn, .video-progress-bar, .software-card, .exp-card, .exp-spotlight-close, .discipline-tag, .faq-item, .contact-card, .tab-btn, .service-card, .filter-btn, [role="button"], .carousel-arrow, .carousel-side-arrow, .floating-home-btn, .social-icon-btn, .stat-badge') : null;
           if (isInteractive) {
             cursorFollower.classList.add('is-hovering');
             cursorPointer.classList.add('is-hovering');
