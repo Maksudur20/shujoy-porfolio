@@ -1429,30 +1429,6 @@
       pointer-events: none;
     }
 
-    .exp-pick-hint {
-      position: absolute;
-      bottom: 14px;
-      right: 20px;
-      z-index: 4;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--accent-amber);
-      background: rgba(255, 70, 85, 0.12);
-      border: 1px solid rgba(255, 70, 85, 0.35);
-      padding: 0.24rem 0.68rem;
-      border-radius: 999px;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.28s ease, transform 0.28s ease;
-      pointer-events: none;
-    }
-    .exp-card:hover .exp-pick-hint {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Spotlight Blur Backdrop & Elevated Card */
     .exp-spotlight-backdrop {
       position: fixed;
@@ -4066,7 +4042,6 @@
         
         <!-- Experience 1 -->
         <div class="exp-card" tabindex="0" role="button" aria-label="Open experience card">
-          <span class="exp-pick-hint">Open Card ↗</span>
           <div class="exp-icon-box">
             <span class="fallback-letter">🎬</span>
           </div>
@@ -4096,7 +4071,6 @@
 
         <!-- Experience 2 -->
         <div class="exp-card" tabindex="0" role="button" aria-label="Open experience card">
-          <span class="exp-pick-hint">Open Card ↗</span>
           <div class="exp-icon-box">
             <span class="fallback-letter">⚡</span>
           </div>
@@ -4125,7 +4099,6 @@
 
         <!-- Experience 3 -->
         <div class="exp-card" tabindex="0" role="button" aria-label="Open experience card">
-          <span class="exp-pick-hint">Open Card ↗</span>
           <div class="exp-icon-box" style="background: #241442;">
             <span class="fallback-letter">🦋</span>
           </div>
@@ -4154,7 +4127,6 @@
 
         <!-- Experience 4 -->
         <div class="exp-card" tabindex="0" role="button" aria-label="Open experience card">
-          <span class="exp-pick-hint">Open Card ↗</span>
           <div class="exp-icon-box">
             <span class="fallback-letter">📺</span>
           </div>
@@ -5395,9 +5367,6 @@
           clone.removeAttribute('tabindex');
           clone.removeAttribute('role');
           clone.removeAttribute('aria-label');
-
-          const hint = clone.querySelector('.exp-pick-hint');
-          if (hint) hint.remove();
 
           const closeBtn = document.createElement('button');
           closeBtn.type = 'button';
