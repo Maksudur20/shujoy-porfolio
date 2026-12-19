@@ -711,9 +711,9 @@
     .client-works-heading-wrap {
       position: relative;
       max-width: 860px;
-      margin: 0 auto 2.5rem;
+      margin: 0 auto 1.65rem;
       text-align: center;
-      padding: 0.6rem 1rem 1.2rem;
+      padding: 0.6rem 1rem 1rem;
     }
     .client-works-heading-wrap::before {
       content: '';
@@ -772,6 +772,71 @@
       20% { opacity: 1; }
       80% { opacity: 1; }
       100% { transform: translateX(-160%); opacity: 0; }
+    }
+
+    /* Client Works Category Filter Pills (Above Carousel) */
+    .client-category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.95rem;
+      margin: 0 auto 1.35rem;
+      position: relative;
+      z-index: 5;
+    }
+    .client-cat-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      color: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 70, 85, 0.06);
+      padding: 0.54rem 1.5rem;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 70, 85, 0.28);
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .client-cat-pill:hover {
+      color: #fff;
+      border-color: rgba(255, 70, 85, 0.6);
+      background: rgba(255, 70, 85, 0.14);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(255, 70, 85, 0.28);
+    }
+    .client-cat-pill.is-active {
+      color: var(--accent-amber);
+      background: linear-gradient(90deg, rgba(255, 70, 85, 0.12) 0%, rgba(255, 70, 85, 0.22) 50%, rgba(255, 70, 85, 0.12) 100%);
+      border-color: rgba(255, 70, 85, 0.62);
+      box-shadow: 0 0 22px rgba(255, 70, 85, 0.28), inset 0 0 12px rgba(255, 70, 85, 0.14);
+      text-shadow: 0 0 12px rgba(255, 70, 85, 0.55);
+      animation: pillBorderGlowPulse 3.2s ease-in-out infinite;
+    }
+    .client-cat-pill.is-active::before {
+      content: '';
+      position: absolute;
+      top: -25%;
+      left: 0;
+      width: 48%;
+      height: 150%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 70, 85, 0.3) 28%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 70, 85, 0.3) 72%,
+        transparent 100%
+      );
+      filter: blur(4px);
+      pointer-events: none;
+      animation: pillGlowRightToLeft 3.2s ease-in-out infinite;
     }
 
     /* ------------------------------------------------------------- */
@@ -1969,6 +2034,11 @@
         font-size: 0.9rem;
         padding: 0.5rem 1.35rem;
         letter-spacing: 1.4px;
+      }
+      .client-cat-pill {
+        font-size: 0.8rem;
+        padding: 0.44rem 1.08rem;
+        letter-spacing: 1.2px;
       }
       .section-head h2 {
         font-size: 2.2rem;
@@ -3853,13 +3923,20 @@
         <div class="client-works-glow-line" aria-hidden="true"></div>
       </div>
 
+      <div class="client-category-tabs reveal reveal-up delay-1" id="clientCategoryTabs" role="tablist" aria-label="Client Work Categories">
+        <button type="button" class="client-cat-pill is-active" data-category="podcast" role="tab" aria-selected="true">Podcast</button>
+        <button type="button" class="client-cat-pill" data-category="youtube" role="tab" aria-selected="false">YouTube Video</button>
+        <button type="button" class="client-cat-pill" data-category="reels" role="tab" aria-selected="false">Reels</button>
+      </div>
+
       <div class="carousel-container">
         <div class="carousel-viewport reveal reveal-scale delay-2" id="clientWorksViewport">
           <div class="carousel-track" id="clientWorksTrack">
-            <!-- Client Work 1: Staxen Dental Reel -->
-            <div class="video-card active is-portrait" data-index="0">
+            <!-- PODCAST (1-4) -->
+            <!-- Podcast 1: Desh & Garry Podcast Hook -->
+            <div class="video-card active is-landscape" data-category="podcast" data-index="0">
               <div class="video-frame">
-                <video src="assets/content/staxen-dental-reel.mp4" poster="assets/content/staxen-dental-reel.jpg" playsinline muted preload="metadata"></video>
+                <video src="assets/content/desh-garry-podcast-hook.mp4" poster="assets/content/desh-garry-podcast-hook.jpg" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
                   <div class="top-controls">
                     <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
@@ -3871,38 +3948,8 @@
               </div>
             </div>
 
-            <!-- Client Work 2: Islamic Home Finance Podcast -->
-            <div class="video-card is-landscape" data-index="1">
-              <div class="video-frame">
-                <video src="assets/content/islamic-home-finance-podcast.mp4" poster="assets/content/islamic-home-finance-podcast.jpg" playsinline muted preload="none"></video>
-                <div class="video-overlay-controls">
-                  <div class="top-controls">
-                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
-                  </div>
-                  <div class="bottom-timeline-scrub">
-                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Client Work 3: Rooted & Rising Reel -->
-            <div class="video-card is-portrait" data-index="2">
-              <div class="video-frame">
-                <video src="assets/content/rooted-and-rising-reel.mp4" poster="assets/content/rooted-and-rising-reel.jpg" playsinline muted preload="none"></video>
-                <div class="video-overlay-controls">
-                  <div class="top-controls">
-                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
-                  </div>
-                  <div class="bottom-timeline-scrub">
-                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Client Work 4: Insurance Hook -->
-            <div class="video-card is-landscape" data-index="3">
+            <!-- Podcast 2: Insurance Hook -->
+            <div class="video-card is-landscape" data-category="podcast" data-index="1">
               <div class="video-frame">
                 <video src="assets/content/insurance-hook.mp4" poster="assets/content/insurance-hook.jpg" playsinline muted preload="none"></video>
                 <div class="video-overlay-controls">
@@ -3916,10 +3963,10 @@
               </div>
             </div>
 
-            <!-- Client Work 5: Trisha Reel 02 -->
-            <div class="video-card is-portrait" data-index="4">
+            <!-- Podcast 3: Islamic Home Finance Podcast -->
+            <div class="video-card is-landscape" data-category="podcast" data-index="2">
               <div class="video-frame">
-                <video src="assets/content/trisha-reel-02.mp4" poster="assets/content/trisha-reel-02.jpg" playsinline muted preload="none"></video>
+                <video src="assets/content/islamic-home-finance-podcast.mp4" poster="assets/content/islamic-home-finance-podcast.jpg" playsinline muted preload="none"></video>
                 <div class="video-overlay-controls">
                   <div class="top-controls">
                     <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
@@ -3931,38 +3978,8 @@
               </div>
             </div>
 
-            <!-- Client Work 6: Desh & Garry Podcast Hook -->
-            <div class="video-card is-landscape" data-index="5">
-              <div class="video-frame">
-                <video src="assets/content/desh-garry-podcast-hook.mp4" poster="assets/content/desh-garry-podcast-hook.jpg" playsinline muted preload="none"></video>
-                <div class="video-overlay-controls">
-                  <div class="top-controls">
-                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
-                  </div>
-                  <div class="bottom-timeline-scrub">
-                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Client Work 7: Podcast Reel 01 -->
-            <div class="video-card is-portrait" data-index="6">
-              <div class="video-frame">
-                <video src="assets/content/podcast-reel-01.mp4" poster="assets/content/podcast-reel-01.jpg" playsinline muted preload="none"></video>
-                <div class="video-overlay-controls">
-                  <div class="top-controls">
-                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
-                  </div>
-                  <div class="bottom-timeline-scrub">
-                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Client Work 8: Soulful Podcast Hook -->
-            <div class="video-card is-landscape" data-index="7">
+            <!-- Podcast 4: Soulful Podcast Hook -->
+            <div class="video-card is-landscape" data-category="podcast" data-index="3">
               <div class="video-frame">
                 <video src="assets/content/soulful-podcast-hook.mp4" poster="assets/content/soulful-podcast-hook.jpg" playsinline muted preload="none"></video>
                 <div class="video-overlay-controls">
@@ -3976,8 +3993,9 @@
               </div>
             </div>
 
-            <!-- Client Work 9: Draft Erin -->
-            <div class="video-card is-landscape" data-index="8">
+            <!-- YOUTUBE VIDEO (1-2) -->
+            <!-- YouTube 1: Draft Erin -->
+            <div class="video-card is-landscape" data-category="youtube" data-index="4" style="display: none;">
               <div class="video-frame">
                 <video src="assets/content/draft-erin.mp4" poster="assets/content/draft-erin.jpg" playsinline muted preload="none"></video>
                 <div class="video-overlay-controls">
@@ -3991,10 +4009,71 @@
               </div>
             </div>
 
-            <!-- Client Work 10: Trey Hook -->
-            <div class="video-card is-landscape" data-index="9">
+            <!-- YouTube 2: Trey Hook -->
+            <div class="video-card is-landscape" data-category="youtube" data-index="5" style="display: none;">
               <div class="video-frame">
                 <video src="assets/content/trey-hook.mp4" poster="assets/content/trey-hook.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- REELS (1-4) -->
+            <!-- Reel 1: Podcast Reel 01 -->
+            <div class="video-card is-portrait" data-category="reels" data-index="6" style="display: none;">
+              <div class="video-frame">
+                <video src="assets/content/podcast-reel-01.mp4" poster="assets/content/podcast-reel-01.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reel 2: Rooted & Rising Reel -->
+            <div class="video-card is-portrait" data-category="reels" data-index="7" style="display: none;">
+              <div class="video-frame">
+                <video src="assets/content/rooted-and-rising-reel.mp4" poster="assets/content/rooted-and-rising-reel.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reel 3: Staxen Dental Reel -->
+            <div class="video-card is-portrait" data-category="reels" data-index="8" style="display: none;">
+              <div class="video-frame">
+                <video src="assets/content/staxen-dental-reel.mp4" poster="assets/content/staxen-dental-reel.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reel 4: Trisha Reel 02 -->
+            <div class="video-card is-portrait" data-category="reels" data-index="9" style="display: none;">
+              <div class="video-frame">
+                <video src="assets/content/trisha-reel-02.mp4" poster="assets/content/trisha-reel-02.jpg" playsinline muted preload="none"></video>
                 <div class="video-overlay-controls">
                   <div class="top-controls">
                     <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
@@ -4896,26 +4975,31 @@
        * Creates an isolated auto-advancing, swipeable, sound-controlled video carousel
        * for any section matching the .carousel-viewport / .carousel-track layout.
        */
-      function createCarouselController({ sectionId, viewportId, trackId, dotsId, prevBtnId, nextBtnId, slideDisplayId }) {
+      function createCarouselController({ sectionId, viewportId, trackId, dotsId, prevBtnId, nextBtnId, slideDisplayId, categoryTabsId, initialCategory }) {
         const track = document.getElementById(trackId);
         const viewport = document.getElementById(viewportId);
         const dotsContainer = document.getElementById(dotsId);
         const slideDisplay = slideDisplayId ? document.getElementById(slideDisplayId) : null;
+        const categoryTabs = categoryTabsId ? document.getElementById(categoryTabsId) : null;
         if (!track || !viewport) return;
 
-        const cards = Array.from(track.querySelectorAll('.video-card'));
-        if (cards.length === 0) return;
+        const allCards = Array.from(track.querySelectorAll('.video-card'));
+        if (allCards.length === 0) return;
 
+        let visibleCards = allCards;
+        let dots = [];
         let isMuted = true;
         let isDragging = false;
         let currentTranslate = 0;
         let currentIndex = 0;
         let lastActiveIdx = null;
+        let activeCategory = initialCategory || null;
+        let isInView = false;
 
-        // Build pagination dots
-        if (dotsContainer) {
+        function buildDots() {
+          if (!dotsContainer) return;
           dotsContainer.innerHTML = '';
-          cards.forEach((_, idx) => {
+          visibleCards.forEach((_, idx) => {
             const dot = document.createElement('div');
             dot.className = 'dot-pill ' + (idx === currentIndex ? 'active' : '');
             dot.addEventListener('click', (e) => {
@@ -4924,12 +5008,11 @@
             });
             dotsContainer.appendChild(dot);
           });
+          dots = Array.from(dotsContainer.querySelectorAll('.dot-pill'));
         }
 
-        const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll('.dot-pill')) : [];
-
-        function updateCarouselPosition() {
-          const activeCard = cards[currentIndex];
+        function updateCarouselPosition(shouldAutoPlay = true) {
+          const activeCard = visibleCards[currentIndex];
           if (!activeCard) return;
 
           const viewportCenter = viewport.offsetWidth / 2;
@@ -4939,7 +5022,7 @@
           track.style.transform = 'translateX(' + targetOffset + 'px)';
           currentTranslate = targetOffset;
 
-          cards.forEach((card, idx) => {
+          visibleCards.forEach((card, idx) => {
             const video = card.querySelector('video');
             if (idx === currentIndex) {
               card.classList.add('active');
@@ -4948,7 +5031,9 @@
                   video.currentTime = 0;
                 }
                 video.muted = isMuted;
-                video.play().catch(() => {});
+                if (shouldAutoPlay && isInView) {
+                  video.play().catch(() => {});
+                }
               }
               const activeSoundBtn = card.querySelector('.sound-toggle-btn');
               if (activeSoundBtn) {
@@ -4972,15 +5057,65 @@
           }
         }
 
+        function setCategory(cat, playOnSwitch = true) {
+          activeCategory = cat;
+          if (categoryTabs) {
+            categoryTabs.querySelectorAll('.client-cat-pill').forEach(btn => {
+              const match = btn.dataset.category === cat;
+              btn.classList.toggle('is-active', match);
+              btn.setAttribute('aria-selected', match ? 'true' : 'false');
+            });
+          }
+
+          allCards.forEach(card => {
+            const v = card.querySelector('video');
+            const isMatch = !cat || card.dataset.category === cat;
+            card.classList.remove('active');
+            card.style.display = isMatch ? '' : 'none';
+            if (!isMatch && v) {
+              v.pause();
+              v.muted = true;
+            }
+          });
+
+          visibleCards = cat ? allCards.filter(c => c.dataset.category === cat) : allCards;
+          currentIndex = 0;
+          lastActiveIdx = null;
+          buildDots();
+
+          if (playOnSwitch) isInView = true;
+          requestAnimationFrame(() => {
+            track.style.transition = 'none';
+            updateCarouselPosition(playOnSwitch);
+            requestAnimationFrame(() => {
+              track.style.transition = 'transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            });
+          });
+        }
+
+        if (categoryTabs) {
+          categoryTabs.querySelectorAll('.client-cat-pill').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const cat = btn.dataset.category;
+              if (cat && cat !== activeCategory) {
+                setCategory(cat, true);
+              }
+            });
+          });
+        }
+
         function goToSlide(index) {
+          if (visibleCards.length === 0) return;
           if (index < 0) {
-            currentIndex = cards.length - 1;
-          } else if (index >= cards.length) {
+            currentIndex = visibleCards.length - 1;
+          } else if (index >= visibleCards.length) {
             currentIndex = 0;
           } else {
             currentIndex = index;
           }
-          updateCarouselPosition();
+          isInView = true;
+          updateCarouselPosition(true);
         }
 
         function nextSlide() { goToSlide(currentIndex + 1); }
@@ -4991,7 +5126,7 @@
         if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevSlide(); });
         if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextSlide(); });
 
-        cards.forEach((card, idx) => {
+        allCards.forEach((card) => {
           const video = card.querySelector('video');
           const soundBtn = card.querySelector('.sound-toggle-btn');
           const progressTrack = card.querySelector('.video-progress-bar');
@@ -4999,7 +5134,8 @@
 
           if (video) {
             video.addEventListener('ended', () => {
-              if (idx === currentIndex) nextSlide();
+              const visIdx = visibleCards.indexOf(card);
+              if (visIdx !== -1 && visIdx === currentIndex) nextSlide();
             });
             video.addEventListener('timeupdate', () => {
               if (video.duration && progressFill) {
@@ -5011,7 +5147,8 @@
           if (progressTrack && video) {
             progressTrack.addEventListener('click', (e) => {
               e.stopPropagation();
-              if (idx !== currentIndex || !video.duration) return;
+              const visIdx = visibleCards.indexOf(card);
+              if (visIdx === -1 || visIdx !== currentIndex || !video.duration) return;
               const rect = progressTrack.getBoundingClientRect();
               const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
               video.currentTime = pct * video.duration;
@@ -5022,7 +5159,7 @@
             soundBtn.addEventListener('click', (e) => {
               e.stopPropagation();
               isMuted = !isMuted;
-              cards.forEach(c => {
+              allCards.forEach(c => {
                 const v = c.querySelector('video');
                 const b = c.querySelector('.sound-toggle-btn');
                 if (v) v.muted = isMuted;
@@ -5031,7 +5168,7 @@
                   b.textContent = isMuted ? '🔊 Unmute' : '🔇 Mute';
                 }
               });
-              const activeCard = cards[currentIndex];
+              const activeCard = visibleCards[currentIndex];
               if (activeCard) {
                 const v = activeCard.querySelector('video');
                 if (v && v.paused) v.play().catch(() => {});
@@ -5043,8 +5180,10 @@
           card.addEventListener('click', (e) => {
             if (isDragging) return;
             if (e.target.closest('.sound-toggle-btn') || e.target.closest('.video-progress-bar')) return;
-            if (idx !== currentIndex) {
-              goToSlide(idx);
+            const visIdx = visibleCards.indexOf(card);
+            if (visIdx === -1) return;
+            if (visIdx !== currentIndex) {
+              goToSlide(visIdx);
             } else if (video && video.paused) {
               video.play().catch(() => {});
             }
@@ -5082,7 +5221,7 @@
           } else if (movedX > 60) {
             prevSlide();
           } else {
-            updateCarouselPosition();
+            updateCarouselPosition(true);
           }
           movedX = 0;
         }
@@ -5095,16 +5234,22 @@
         viewport.addEventListener('touchmove', onTouchMove, { passive: true });
         viewport.addEventListener('touchend', onTouchEnd);
 
-        window.addEventListener('resize', updateCarouselPosition);
+        window.addEventListener('resize', () => updateCarouselPosition(false));
 
-        setTimeout(updateCarouselPosition, 120);
+        if (initialCategory) {
+          setCategory(initialCategory, false);
+        } else {
+          buildDots();
+          setTimeout(() => updateCarouselPosition(false), 120);
+        }
 
         const sectionEl = document.getElementById(sectionId);
         if (sectionEl && 'IntersectionObserver' in window) {
           const scrollObserver = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
               if (!entry.isIntersecting || entry.intersectionRatio < 0.15) {
-                cards.forEach(c => {
+                isInView = false;
+                allCards.forEach(c => {
                   const v = c.querySelector('video');
                   if (v) {
                     v.pause();
@@ -5112,7 +5257,8 @@
                   }
                 });
               } else {
-                const activeC = cards[currentIndex];
+                isInView = true;
+                const activeC = visibleCards[currentIndex];
                 if (activeC) {
                   const v = activeC.querySelector('video');
                   if (v) {
@@ -5135,12 +5281,14 @@
         dotsId: 'saasExplainerDots'
       });
 
-      // 2. Selected Client Works Carousel (10 Company & Client Videos)
+      // 2. Selected Client Works Carousel (Categorized: Podcast -> YouTube Video -> Reels)
       createCarouselController({
         sectionId: 'client-works',
         viewportId: 'clientWorksViewport',
         trackId: 'clientWorksTrack',
-        dotsId: 'clientWorksDots'
+        dotsId: 'clientWorksDots',
+        categoryTabsId: 'clientCategoryTabs',
+        initialCategory: 'podcast'
       });
 
       // 3. Portfolio Featured Works Carousel
@@ -5503,7 +5651,7 @@
           const el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement ? e.target.parentElement : null);
           const videoTarget = el && el.closest ? el.closest('video, .video-card, .saas-card, .video-frame, .ba-video-frame, .carousel-track, .saas-3d-stage, .ba-container') : null;
           // Interactive link & button detection (including video sound buttons & controls)
-          const isInteractive = el && el.closest ? el.closest('a, button, input[type="submit"], input[type="button"], .btn, .dot-pill, .sound-toggle-btn, .hero-sound-btn, .ba-sound-btn, .video-progress-bar, .software-card, .exp-card, .exp-spotlight-close, .discipline-tag, .faq-item, .contact-card, .tab-btn, .service-card, .filter-btn, [role="button"], .carousel-arrow, .floating-home-btn, .social-icon-btn, .stat-badge') : null;
+          const isInteractive = el && el.closest ? el.closest('a, button, input[type="submit"], input[type="button"], .btn, .dot-pill, .client-cat-pill, .sound-toggle-btn, .hero-sound-btn, .ba-sound-btn, .video-progress-bar, .software-card, .exp-card, .exp-spotlight-close, .discipline-tag, .faq-item, .contact-card, .tab-btn, .service-card, .filter-btn, [role="button"], .carousel-arrow, .floating-home-btn, .social-icon-btn, .stat-badge') : null;
           if (isInteractive) {
             cursorFollower.classList.add('is-hovering');
             cursorPointer.classList.add('is-hovering');
