@@ -5092,6 +5092,49 @@
           cursorPointer.classList.remove('is-active');
         });
       }
+
+      // ============================================================
+      // 4. INSPECT ELEMENT & DEVTOOLS SHORTCUT PROTECTION
+      // ============================================================
+      document.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+      }, { capture: true });
+
+      document.addEventListener('keydown', (e) => {
+        const key = (e.key || '').toLowerCase();
+        const isCmdOrCtrl = e.ctrlKey || e.metaKey;
+
+        // Block F12
+        if (e.key === 'F12' || e.keyCode === 123) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+        // Block Ctrl/Cmd + Shift + I / J / C / K (DevTools & Inspect)
+        if (isCmdOrCtrl && e.shiftKey && ['i', 'j', 'c', 'k'].includes(key)) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+        // Block macOS Cmd + Option + I / J / C / U
+        if (e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(key)) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+        // Block Ctrl/Cmd + U (View Source) and Ctrl/Cmd + S (Save Page)
+        if (isCmdOrCtrl && (key === 'u' || key === 's')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, { capture: true });
+
+      document.addEventListener('dragstart', (e) => {
+        if (e.target && (e.target.tagName === 'VIDEO' || e.target.tagName === 'IMG')) {
+          e.preventDefault();
+        }
+      });
     });
   </script>
 </body>
