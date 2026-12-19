@@ -1360,28 +1360,40 @@
                   filter 0.35s ease;
     }
     .exp-card:not(:first-child) {
-      margin-top: -135px;
+      margin-top: -118px;
     }
-    /* Progressive depth layering top-to-bottom like overlapping letters */
+    /* Progressive depth layering + subtle secondary #FF4655 inner glow */
     .exp-card:nth-child(1) {
       --stack-scale: 0.925;
       z-index: 1;
-      background: linear-gradient(165deg, rgba(16, 19, 31, 0.96) 0%, rgba(10, 12, 19, 0.98) 100%);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 70, 85, 0.11), transparent 55%),
+        radial-gradient(circle at 10% 85%, rgba(168, 85, 247, 0.07), transparent 55%),
+        linear-gradient(165deg, rgba(20, 19, 31, 0.96) 0%, rgba(10, 12, 19, 0.98) 100%);
     }
     .exp-card:nth-child(2) {
       --stack-scale: 0.95;
       z-index: 2;
-      background: linear-gradient(165deg, rgba(19, 23, 36, 0.97) 0%, rgba(11, 14, 22, 0.98) 100%);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 70, 85, 0.14), transparent 55%),
+        radial-gradient(circle at 10% 85%, rgba(217, 38, 56, 0.08), transparent 55%),
+        linear-gradient(165deg, rgba(24, 21, 34, 0.97) 0%, rgba(11, 13, 21, 0.98) 100%);
     }
     .exp-card:nth-child(3) {
       --stack-scale: 0.975;
       z-index: 3;
-      background: linear-gradient(165deg, rgba(22, 26, 41, 0.97) 0%, rgba(13, 16, 25, 0.99) 100%);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 70, 85, 0.17), transparent 55%),
+        radial-gradient(circle at 10% 85%, rgba(168, 85, 247, 0.09), transparent 55%),
+        linear-gradient(165deg, rgba(27, 22, 38, 0.97) 0%, rgba(13, 15, 24, 0.99) 100%);
     }
     .exp-card:nth-child(4) {
       --stack-scale: 1;
       z-index: 4;
-      background: linear-gradient(165deg, rgba(25, 30, 46, 0.98) 0%, rgba(14, 17, 27, 0.99) 100%);
+      background:
+        radial-gradient(circle at 88% 16%, rgba(255, 70, 85, 0.2), transparent 58%),
+        radial-gradient(circle at 12% 88%, rgba(217, 38, 56, 0.11), transparent 55%),
+        linear-gradient(165deg, rgba(31, 24, 38, 0.98) 0%, rgba(14, 16, 26, 0.99) 100%);
     }
 
     /* Subtle bottom fade inside stacked deck */
@@ -1400,6 +1412,10 @@
     .exp-card:hover {
       transform: translate3d(0, -24px, 0) scale(calc(var(--stack-scale) + 0.015));
       border-color: rgba(255, 70, 85, 0.72);
+      background:
+        radial-gradient(circle at 86% 16%, rgba(255, 70, 85, 0.25), transparent 58%),
+        radial-gradient(circle at 14% 88%, rgba(217, 38, 56, 0.15), transparent 55%),
+        linear-gradient(165deg, rgba(34, 24, 39, 0.98) 0%, rgba(14, 16, 26, 0.99) 100%);
       box-shadow:
         0 -16px 40px rgba(0, 0, 0, 0.88),
         0 22px 55px rgba(255, 70, 85, 0.28),
@@ -1464,10 +1480,13 @@
       max-height: 85vh;
       overflow-y: auto;
       margin: 0 !important;
-      padding: 2.2rem 2.2rem 1.8rem;
+      padding: 2.2rem 2.2rem 2rem;
       cursor: default;
       border: 1.5px solid rgba(255, 70, 85, 0.72);
-      background: linear-gradient(160deg, rgba(24, 29, 46, 0.97) 0%, rgba(11, 14, 22, 0.99) 100%);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(255, 70, 85, 0.2), transparent 55%),
+        radial-gradient(circle at 10% 88%, rgba(217, 38, 56, 0.12), transparent 55%),
+        linear-gradient(160deg, rgba(28, 23, 39, 0.97) 0%, rgba(11, 14, 22, 0.99) 100%);
       box-shadow:
         0 35px 95px rgba(0, 0, 0, 0.94),
         0 0 70px rgba(255, 70, 85, 0.32),
@@ -1502,15 +1521,6 @@
       color: #fff;
       box-shadow: 0 0 18px rgba(255, 70, 85, 0.55);
       transform: scale(1.08);
-    }
-    .exp-spotlight-footer-hint {
-      margin-top: 1.25rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 0.75rem;
-      color: var(--text-dim);
-      text-align: right;
-      letter-spacing: 0.3px;
     }
 
     .exp-icon-box {
@@ -5399,12 +5409,6 @@
             closeCard();
           });
           clone.appendChild(closeBtn);
-
-          const footerHint = document.createElement('div');
-          footerHint.className = 'exp-spotlight-footer-hint';
-          footerHint.textContent = 'Click outside or press ESC to return card';
-          const contentEl = clone.querySelector('.exp-content');
-          if (contentEl) contentEl.appendChild(footerHint);
 
           // Place centered off-transition first to measure natural final rect
           clone.style.transition = 'none';
