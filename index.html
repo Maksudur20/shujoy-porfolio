@@ -1700,6 +1700,368 @@
       transform: scale(1.08);
     }
 
+    /* ============================================================ */
+    /* MEDIUM FULLSCREEN VIDEO THEATER MODAL (3D ROTATION VIBE)    */
+    /* ============================================================ */
+    .video-theater-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9996;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255, 70, 85, 0.14) 0%, rgba(6, 7, 12, 0.86) 55%, rgba(4, 5, 9, 0.94) 100%);
+      backdrop-filter: blur(20px) brightness(0.65);
+      -webkit-backdrop-filter: blur(20px) brightness(0.65);
+      opacity: 0;
+      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      perspective: 1400px;
+    }
+    .video-theater-backdrop.is-mounted {
+      display: flex;
+    }
+    .video-theater-backdrop.is-open {
+      opacity: 1;
+    }
+
+    .video-theater-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: min(76vw, 1040px);
+      max-width: 94vw;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(18, 20, 29, 0.98) 0%, rgba(9, 10, 15, 0.99) 100%);
+      border: 1.5px solid rgba(255, 70, 85, 0.58);
+      box-shadow:
+        0 38px 100px rgba(0, 0, 0, 0.95),
+        0 0 80px rgba(255, 70, 85, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transform-origin: center center;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      opacity: 0;
+      transform: perspective(1400px) translate3d(0, 44px, -110px) scale(0.64) rotateX(14deg) rotateY(-18deg) rotateZ(-4deg);
+      transition:
+        transform 0.62s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.44s ease;
+    }
+    .video-theater-shell.is-portrait {
+      width: auto;
+      min-width: min(360px, 90vw);
+      max-width: 92vw;
+    }
+    .video-theater-shell.is-open {
+      opacity: 1;
+      transform: perspective(1400px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    }
+    .video-theater-shell.is-closing {
+      opacity: 0;
+      transform: perspective(1400px) translate3d(0, 38px, -110px) scale(0.62) rotateX(-13deg) rotateY(18deg) rotateZ(4deg);
+      transition:
+        transform 0.46s cubic-bezier(0.32, 0, 0.67, 0),
+        opacity 0.36s ease;
+    }
+
+    .theater-stage {
+      position: relative;
+      width: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .theater-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: calc(82vh - 96px);
+      object-fit: contain;
+      background: #000;
+      cursor: pointer;
+    }
+    .video-theater-shell.is-portrait .theater-video {
+      width: auto;
+      max-width: 88vw;
+      height: min(72vh, 660px);
+      max-height: calc(84vh - 96px);
+      aspect-ratio: 9 / 16;
+    }
+
+    .theater-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 15;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: rgba(10, 12, 18, 0.78);
+      color: #f8fafc;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+    }
+    .theater-close-btn:hover {
+      background: var(--accent-amber);
+      border-color: var(--accent-amber);
+      color: #fff;
+      transform: scale(1.1) rotate(90deg);
+      box-shadow: 0 0 22px rgba(255, 70, 85, 0.65);
+    }
+    .theater-close-btn svg {
+      width: 18px;
+      height: 18px;
+      pointer-events: none;
+    }
+
+    /* Center transient play/pause flash */
+    .theater-state-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.82);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: rgba(10, 12, 18, 0.76);
+      border: 1.5px solid rgba(255, 70, 85, 0.65);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      box-shadow: 0 0 32px rgba(255, 70, 85, 0.45);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .video-theater-shell.is-paused .theater-state-badge {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .theater-state-badge svg {
+      width: 26px;
+      height: 26px;
+      margin-left: 3px;
+    }
+
+    /* Bottom Time & Media Controls Dock */
+    .theater-controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      padding: 0.75rem 1.15rem 0.9rem;
+      background: linear-gradient(180deg, rgba(14, 16, 24, 0.96) 0%, rgba(9, 10, 16, 0.99) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      user-select: none;
+    }
+
+    .theater-seek-wrap {
+      position: relative;
+      width: 100%;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+    .theater-seek-track {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: visible;
+      transition: height 0.18s ease;
+    }
+    .theater-seek-wrap:hover .theater-seek-track,
+    .theater-seek-wrap.is-scrubbing .theater-seek-track {
+      height: 7px;
+    }
+    .theater-seek-fill {
+      position: relative;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff7a85 0%, #FF4655 100%);
+      box-shadow: 0 0 12px rgba(255, 70, 85, 0.75);
+      pointer-events: none;
+    }
+    .theater-seek-thumb {
+      position: absolute;
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.85);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #FF4655;
+      box-shadow: 0 0 12px rgba(255, 70, 85, 0.9);
+      pointer-events: none;
+      transition: transform 0.15s ease;
+    }
+    .theater-seek-wrap:hover .theater-seek-thumb,
+    .theater-seek-wrap.is-scrubbing .theater-seek-thumb {
+      transform: translateY(-50%) scale(1.18);
+    }
+    .theater-seek-tooltip {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      transform: translateX(-50%);
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      background: rgba(15, 17, 26, 0.95);
+      border: 1px solid rgba(255, 70, 85, 0.55);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.14s ease;
+      white-space: nowrap;
+    }
+    .theater-seek-wrap:hover .theater-seek-tooltip,
+    .theater-seek-wrap.is-scrubbing .theater-seek-tooltip {
+      opacity: 1;
+    }
+
+    .theater-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .theater-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 0.48rem;
+    }
+    .theater-ctrl-btn {
+      height: 34px;
+      min-width: 34px;
+      padding: 0 0.55rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.28rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .theater-ctrl-btn:hover {
+      background: rgba(255, 70, 85, 0.2);
+      border-color: rgba(255, 70, 85, 0.65);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(255, 70, 85, 0.35);
+    }
+    .theater-ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      pointer-events: none;
+    }
+    .theater-play-btn {
+      background: linear-gradient(135deg, #ff5e6c, #FF4655);
+      border-color: rgba(255, 70, 85, 0.85);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(255, 70, 85, 0.4);
+    }
+    .theater-play-btn:hover {
+      background: #ff5b69;
+      transform: scale(1.06);
+    }
+
+    .theater-time-display {
+      margin-left: 0.25rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .theater-time-display .t-total {
+      color: #64748b;
+    }
+
+    .theater-speed-btn {
+      min-width: 44px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .theater-vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 72px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+      cursor: pointer;
+    }
+    .theater-vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #FF4655;
+      border: 2px solid #fff;
+      box-shadow: 0 0 8px rgba(255, 70, 85, 0.7);
+      cursor: pointer;
+    }
+    .theater-vol-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #FF4655;
+      border: 2px solid #fff;
+      box-shadow: 0 0 8px rgba(255, 70, 85, 0.7);
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .video-theater-backdrop {
+        padding: 0.75rem;
+      }
+      .video-theater-shell {
+        width: 96vw;
+        border-radius: 18px;
+      }
+      .video-theater-shell.is-portrait {
+        min-width: 88vw;
+      }
+      .theater-controls-bar {
+        padding: 0.65rem 0.85rem 0.8rem;
+      }
+      .theater-vol-slider {
+        display: none;
+      }
+      .theater-time-display {
+        font-size: 0.75rem;
+      }
+    }
+
     .exp-icon-box {
       width: 56px;
       height: 56px;
@@ -3965,21 +4327,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- SaaS Video 5: Debutify SaaS Explainer -->
-            <div class="video-card is-landscape" data-index="4">
-              <div class="video-frame">
-                <video src="assets/debutify-saas-explainer.mp4" poster="assets/debutify-poster.jpg" playsinline muted preload="none"></video>
-                <div class="video-overlay-controls">
-                  <div class="top-controls">
-                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
-                  </div>
-                  <div class="bottom-timeline-scrub">
-                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
           </div>
 
@@ -4771,6 +5118,55 @@
 
   <!-- Career Journey Focus Blur Backdrop -->
   <div class="exp-spotlight-backdrop" id="expSpotlightBackdrop" aria-hidden="true"></div>
+
+  <!-- Medium Fullscreen Rotated Video Theater Modal -->
+  <div class="video-theater-backdrop" id="videoTheaterBackdrop" role="dialog" aria-modal="true" aria-label="Expanded Video Player" aria-hidden="true">
+    <div class="video-theater-shell" id="videoTheaterShell">
+      <div class="theater-stage" id="theaterStage">
+        <button type="button" class="theater-close-btn" id="theaterCloseBtn" aria-label="Close Expanded Video">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <video class="theater-video" id="theaterVideo" playsinline loop preload="metadata"></video>
+        <div class="theater-state-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </div>
+      </div>
+
+      <div class="theater-controls-bar" id="theaterControlsBar">
+        <div class="theater-seek-wrap" id="theaterSeekWrap" aria-label="Video Time Scrub">
+          <div class="theater-seek-track" id="theaterSeekTrack">
+            <div class="theater-seek-fill" id="theaterSeekFill">
+              <span class="theater-seek-thumb"></span>
+            </div>
+          </div>
+          <div class="theater-seek-tooltip" id="theaterSeekTooltip">00:00</div>
+        </div>
+
+        <div class="theater-controls-row">
+          <div class="theater-ctrl-group">
+            <button type="button" class="theater-ctrl-btn theater-play-btn" id="theaterPlayBtn" aria-label="Play / Pause">
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+            <button type="button" class="theater-ctrl-btn" id="theaterBackBtn" aria-label="Rewind 5 seconds" title="-5s">-5s</button>
+            <button type="button" class="theater-ctrl-btn" id="theaterFwdBtn" aria-label="Forward 5 seconds" title="+5s">+5s</button>
+            <span class="theater-time-display" id="theaterTimeDisplay">
+              <span class="t-curr" id="theaterCurrTime">00:00</span> <span class="t-total">/ <span id="theaterTotalTime">00:00</span></span>
+            </span>
+          </div>
+
+          <div class="theater-ctrl-group">
+            <button type="button" class="theater-ctrl-btn theater-speed-btn" id="theaterSpeedBtn" aria-label="Playback Speed" title="Playback Speed">1x</button>
+            <button type="button" class="theater-ctrl-btn" id="theaterMuteBtn" aria-label="Mute / Unmute">
+              <svg class="icon-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+            </button>
+            <input type="range" class="theater-vol-slider" id="theaterVolSlider" min="0" max="1" step="0.05" value="1" aria-label="Volume" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Floating Back to Top / Home Button (Directly beneath "Let's collaborate" at right: 7%) -->
   <button id="floatingHomeBtn" class="floating-home-btn" aria-label="Back to Top" title="Back to Home">
@@ -5808,7 +6204,7 @@
           const el = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentElement ? e.target.parentElement : null);
           const videoTarget = el && el.closest ? el.closest('video, .video-card, .saas-card, .video-frame, .ba-video-frame, .carousel-track, .saas-3d-stage, .ba-container') : null;
           // Interactive link & button detection (including video sound buttons & controls)
-          const isInteractive = el && el.closest ? el.closest('a, button, input[type="submit"], input[type="button"], .btn, .dot-pill, .client-cat-pill, .sound-toggle-btn, .hero-sound-btn, .ba-sound-btn, .video-progress-bar, .software-card, .exp-card, .exp-spotlight-close, .discipline-tag, .faq-item, .contact-card, .tab-btn, .service-card, .filter-btn, [role="button"], .carousel-arrow, .carousel-side-arrow, .floating-home-btn, .social-icon-btn, .stat-badge') : null;
+          const isInteractive = el && el.closest ? el.closest('a, button, input[type="submit"], input[type="button"], .btn, .dot-pill, .client-cat-pill, .sound-toggle-btn, .hero-sound-btn, .ba-sound-btn, .video-progress-bar, .software-card, .exp-card, .exp-spotlight-close, .discipline-tag, .faq-item, .contact-card, .tab-btn, .service-card, .filter-btn, [role="button"], .carousel-arrow, .carousel-side-arrow, .floating-home-btn, .social-icon-btn, .stat-badge, .theater-ctrl-btn, .theater-close-btn, .theater-seek-wrap, .theater-vol-slider, .theater-video') : null;
           if (isInteractive) {
             cursorFollower.classList.add('is-hovering');
             cursorPointer.classList.add('is-hovering');
@@ -6070,6 +6466,382 @@
         });
       }
       initExperienceCardDeck();
+
+      // ============================================================
+      // 3B. MEDIUM FULLSCREEN ROTATED VIDEO THEATER MODAL
+      // ============================================================
+      function initVideoTheaterModal() {
+        const backdrop = document.getElementById('videoTheaterBackdrop');
+        const shell = document.getElementById('videoTheaterShell');
+        const theaterVideo = document.getElementById('theaterVideo');
+        const closeBtn = document.getElementById('theaterCloseBtn');
+        const playBtn = document.getElementById('theaterPlayBtn');
+        const backBtn = document.getElementById('theaterBackBtn');
+        const fwdBtn = document.getElementById('theaterFwdBtn');
+        const muteBtn = document.getElementById('theaterMuteBtn');
+        const volSlider = document.getElementById('theaterVolSlider');
+        const speedBtn = document.getElementById('theaterSpeedBtn');
+        const seekWrap = document.getElementById('theaterSeekWrap');
+        const seekTrack = document.getElementById('theaterSeekTrack');
+        const seekFill = document.getElementById('theaterSeekFill');
+        const seekTooltip = document.getElementById('theaterSeekTooltip');
+        const currTimeEl = document.getElementById('theaterCurrTime');
+        const totalTimeEl = document.getElementById('theaterTotalTime');
+        if (!backdrop || !shell || !theaterVideo) return;
+
+        let activeSourceVideo = null;
+        let isOpen = false;
+        let isClosing = false;
+        let isScrubbing = false;
+        const speedSteps = [1, 1.25, 1.5, 2, 0.5];
+        let speedIndex = 0;
+
+        function formatTime(sec) {
+          if (!isFinite(sec) || sec < 0) return '00:00';
+          const total = Math.floor(sec);
+          const mins = Math.floor(total / 60);
+          const secs = total % 60;
+          return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+        }
+
+        function syncPlayUI() {
+          const paused = theaterVideo.paused;
+          shell.classList.toggle('is-paused', paused);
+          if (playBtn) {
+            const pauseIcon = playBtn.querySelector('.icon-pause');
+            const playIcon = playBtn.querySelector('.icon-play');
+            if (pauseIcon) pauseIcon.style.display = paused ? 'none' : 'block';
+            if (playIcon) playIcon.style.display = paused ? 'block' : 'none';
+          }
+        }
+
+        function syncMuteUI() {
+          const muted = theaterVideo.muted || theaterVideo.volume === 0;
+          if (muteBtn) {
+            const volIcon = muteBtn.querySelector('.icon-vol');
+            const mutedIcon = muteBtn.querySelector('.icon-muted');
+            if (volIcon) volIcon.style.display = muted ? 'none' : 'block';
+            if (mutedIcon) mutedIcon.style.display = muted ? 'block' : 'none';
+          }
+          if (volSlider && !muted) {
+            volSlider.value = String(theaterVideo.volume);
+          }
+        }
+
+        function syncTimeUI() {
+          const dur = theaterVideo.duration || 0;
+          const cur = theaterVideo.currentTime || 0;
+          if (currTimeEl) currTimeEl.textContent = formatTime(cur);
+          if (totalTimeEl) totalTimeEl.textContent = formatTime(dur);
+          if (seekFill) {
+            const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+            seekFill.style.width = pct + '%';
+          }
+        }
+
+        function openTheater(frameEl, srcVideo) {
+          if (isOpen || isClosing || !srcVideo) return;
+          const src = srcVideo.getAttribute('src') || srcVideo.currentSrc;
+          if (!src) return;
+
+          activeSourceVideo = srcVideo;
+          const isPortrait = !!(
+            frameEl.closest('.is-portrait') ||
+            (srcVideo.videoHeight && srcVideo.videoWidth && srcVideo.videoHeight > srcVideo.videoWidth)
+          );
+
+          shell.classList.toggle('is-portrait', isPortrait);
+          shell.classList.remove('is-closing', 'is-open', 'is-paused');
+
+          // Pause source & mirror current timestamp & sound preference
+          const resumeTime = srcVideo.currentTime || 0;
+          const poster = srcVideo.getAttribute('poster');
+          if (poster) theaterVideo.setAttribute('poster', poster);
+          else theaterVideo.removeAttribute('poster');
+
+          srcVideo.pause();
+          setTimeout(() => { if (isOpen && activeSourceVideo) activeSourceVideo.pause(); }, 50);
+
+          theaterVideo.src = src;
+          theaterVideo.muted = srcVideo.muted;
+          theaterVideo.volume = 1;
+          speedIndex = 0;
+          theaterVideo.playbackRate = 1;
+          if (speedBtn) speedBtn.textContent = '1x';
+
+          const seekToResume = () => {
+            try {
+              if (resumeTime > 0 && theaterVideo.duration && resumeTime < theaterVideo.duration) {
+                theaterVideo.currentTime = resumeTime;
+              }
+            } catch (_) {}
+            syncTimeUI();
+          };
+
+          if (theaterVideo.readyState >= 1) {
+            seekToResume();
+          } else {
+            theaterVideo.addEventListener('loadedmetadata', seekToResume, { once: true });
+          }
+
+          backdrop.classList.add('is-mounted');
+          backdrop.setAttribute('aria-hidden', 'false');
+          void backdrop.offsetWidth;
+
+          isOpen = true;
+          if (window.lenis) window.lenis.stop();
+
+          requestAnimationFrame(() => {
+            backdrop.classList.add('is-open');
+            shell.classList.add('is-open');
+          });
+
+          theaterVideo.play().then(() => {
+            syncPlayUI();
+          }).catch(() => {
+            theaterVideo.muted = true;
+            theaterVideo.play().catch(() => {});
+            syncPlayUI();
+          }).finally(() => {
+            syncMuteUI();
+            syncTimeUI();
+          });
+        }
+
+        function closeTheater() {
+          if (!isOpen || isClosing) return;
+          isOpen = false;
+          isClosing = true;
+
+          // Sync elapsed playback time & sound back to inline video smoothly
+          const srcRef = activeSourceVideo;
+          const endTime = theaterVideo.currentTime || 0;
+          theaterVideo.pause();
+
+          backdrop.classList.remove('is-open');
+          shell.classList.remove('is-open');
+          shell.classList.add('is-closing');
+          backdrop.setAttribute('aria-hidden', 'true');
+
+          if (srcRef) {
+            try {
+              if (endTime > 0 && srcRef.duration && endTime < srcRef.duration) {
+                srcRef.currentTime = endTime;
+              }
+            } catch (_) {}
+            const parentCard = srcRef.closest('.video-card');
+            if (!parentCard || parentCard.classList.contains('active')) {
+              srcRef.play().catch(() => {});
+            }
+          }
+
+          let cleaned = false;
+          const finishClose = () => {
+            if (cleaned) return;
+            cleaned = true;
+            shell.removeEventListener('transitionend', onShellEnd);
+            backdrop.classList.remove('is-mounted');
+            shell.classList.remove('is-closing');
+            theaterVideo.removeAttribute('src');
+            theaterVideo.load();
+            activeSourceVideo = null;
+            isClosing = false;
+            if (window.lenis) window.lenis.start();
+          };
+
+          const onShellEnd = (e) => {
+            if (e.target === shell && e.propertyName === 'transform') {
+              finishClose();
+            }
+          };
+
+          shell.addEventListener('transitionend', onShellEnd);
+          setTimeout(finishClose, 520);
+        }
+
+        // Prevent background scroll while theater modal is open without scrollbar collapse
+        const preventTheaterBgScroll = (e) => {
+          if (isOpen) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        };
+        window.addEventListener('wheel', preventTheaterBgScroll, { passive: false, capture: true });
+        window.addEventListener('touchmove', preventTheaterBgScroll, { passive: false, capture: true });
+
+        // Double-click listener on all video sections BELOW hero section
+        const belowHeroFrames = document.querySelectorAll(
+          '#memosyne-explainer .video-frame, #three-d-video .three-d-video-frame, #client-works .video-frame, #projects .video-frame, #before-after .ba-video-frame'
+        );
+        belowHeroFrames.forEach(frame => {
+          frame.addEventListener('dblclick', (e) => {
+            if (e.target.closest('button, .sound-toggle-btn, .three-d-sound-btn, .ba-sound-btn, .video-progress-bar, .three-d-timeline-bar, .ba-timeline-scrub, .carousel-side-arrow')) {
+              return;
+            }
+            const v = frame.querySelector('video');
+            if (!v) return;
+            e.preventDefault();
+            e.stopPropagation();
+            openTheater(frame, v);
+          });
+        });
+
+        // Video element & UI controls inside theater modal
+        theaterVideo.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (theaterVideo.paused) theaterVideo.play().catch(() => {});
+          else theaterVideo.pause();
+        });
+        theaterVideo.addEventListener('play', syncPlayUI);
+        theaterVideo.addEventListener('pause', syncPlayUI);
+        theaterVideo.addEventListener('timeupdate', syncTimeUI);
+        theaterVideo.addEventListener('loadedmetadata', syncTimeUI);
+
+        if (playBtn) {
+          playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (theaterVideo.paused) theaterVideo.play().catch(() => {});
+            else theaterVideo.pause();
+          });
+        }
+
+        if (backBtn) {
+          backBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            theaterVideo.currentTime = Math.max(0, (theaterVideo.currentTime || 0) - 5);
+            syncTimeUI();
+          });
+        }
+
+        if (fwdBtn) {
+          fwdBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const dur = theaterVideo.duration || 0;
+            theaterVideo.currentTime = Math.min(dur || (theaterVideo.currentTime + 5), (theaterVideo.currentTime || 0) + 5);
+            syncTimeUI();
+          });
+        }
+
+        if (muteBtn) {
+          muteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            theaterVideo.muted = !theaterVideo.muted;
+            if (!theaterVideo.muted && theaterVideo.volume === 0) {
+              theaterVideo.volume = 1;
+            }
+            syncMuteUI();
+          });
+        }
+
+        if (volSlider) {
+          volSlider.addEventListener('input', (e) => {
+            e.stopPropagation();
+            const val = parseFloat(volSlider.value);
+            theaterVideo.volume = isNaN(val) ? 1 : val;
+            theaterVideo.muted = theaterVideo.volume === 0;
+            syncMuteUI();
+          });
+        }
+
+        if (speedBtn) {
+          speedBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            speedIndex = (speedIndex + 1) % speedSteps.length;
+            const rate = speedSteps[speedIndex];
+            theaterVideo.playbackRate = rate;
+            speedBtn.textContent = rate + 'x';
+          });
+        }
+
+        // Interactive Timeline Scrub + Hover Timestamp Tooltip
+        function calcSeekPct(clientX) {
+          const rect = seekTrack.getBoundingClientRect();
+          return rect.width > 0 ? Math.min(1, Math.max(0, (clientX - rect.left) / rect.width)) : 0;
+        }
+
+        function updateTooltip(clientX) {
+          if (!seekTooltip || !seekTrack) return;
+          const pct = calcSeekPct(clientX);
+          const dur = theaterVideo.duration || 0;
+          seekTooltip.textContent = formatTime(pct * dur);
+          seekTooltip.style.left = (pct * 100) + '%';
+        }
+
+        if (seekWrap && seekTrack) {
+          seekWrap.addEventListener('pointerdown', (e) => {
+            e.stopPropagation();
+            isScrubbing = true;
+            seekWrap.classList.add('is-scrubbing');
+            if (seekWrap.setPointerCapture) {
+              try { seekWrap.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+            const pct = calcSeekPct(e.clientX);
+            if (theaterVideo.duration) {
+              theaterVideo.currentTime = pct * theaterVideo.duration;
+            }
+            updateTooltip(e.clientX);
+            syncTimeUI();
+          });
+
+          seekWrap.addEventListener('pointermove', (e) => {
+            updateTooltip(e.clientX);
+            if (!isScrubbing) return;
+            const pct = calcSeekPct(e.clientX);
+            if (theaterVideo.duration) {
+              theaterVideo.currentTime = pct * theaterVideo.duration;
+            }
+            syncTimeUI();
+          });
+
+          const endScrub = (e) => {
+            if (!isScrubbing) return;
+            isScrubbing = false;
+            seekWrap.classList.remove('is-scrubbing');
+            if (seekWrap.releasePointerCapture) {
+              try { seekWrap.releasePointerCapture(e.pointerId); } catch (_) {}
+            }
+          };
+          seekWrap.addEventListener('pointerup', endScrub);
+          seekWrap.addEventListener('pointercancel', endScrub);
+        }
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeTheater();
+          });
+        }
+
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) {
+            closeTheater();
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (!isOpen) return;
+          if (e.key === 'Escape') {
+            closeTheater();
+          } else if (e.key === ' ') {
+            e.preventDefault();
+            if (theaterVideo.paused) theaterVideo.play().catch(() => {});
+            else theaterVideo.pause();
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            theaterVideo.currentTime = Math.max(0, (theaterVideo.currentTime || 0) - 5);
+            syncTimeUI();
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const dur = theaterVideo.duration || 0;
+            theaterVideo.currentTime = Math.min(dur || (theaterVideo.currentTime + 5), (theaterVideo.currentTime || 0) + 5);
+            syncTimeUI();
+          } else if ((e.key || '').toLowerCase() === 'm') {
+            theaterVideo.muted = !theaterVideo.muted;
+            syncMuteUI();
+          }
+        });
+      }
+      initVideoTheaterModal();
 
       // ============================================================
       // 4. INSPECT ELEMENT & DEVTOOLS SHORTCUT PROTECTION
