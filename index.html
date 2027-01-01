@@ -303,14 +303,14 @@
 
     /* Hero Section */
     .hero-section {
-      min-height: 85vh;
+      min-height: 78vh;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: center;
       align-items: center;
       text-align: center;
-      padding-top: 9.5rem;
-      padding-bottom: 5rem;
+      padding-top: 8.5rem;
+      padding-bottom: 4rem;
       position: relative;
     }
 
@@ -2981,27 +2981,29 @@
       50% { opacity: 0; }
     }
 
-    /* Split Grid */
+    /* Hero Centered Container */
     .hero-split-container {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 3.5rem;
+      justify-content: center;
       width: 100%;
-      max-width: 1360px;
+      max-width: 960px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
     }
 
-    /* Left Part Initial Staging (Before 2s or when scrolled away) */
+    /* Hero Content Initial Staging (Before 2s or when scrolled away) */
     .hero-left-content {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+      margin: 0 auto;
       opacity: 0;
-      transform: translate3d(-90px, 0, 0);
+      transform: translate3d(0, 32px, 0) scale(0.97);
       will-change: transform, opacity;
       pointer-events: none;
       transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
@@ -3029,7 +3031,7 @@
     /* Triggered at 2 seconds or on scroll back to top */
     .hero-left-content.is-entered {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
       pointer-events: auto;
     }
     .hero-right-carousel.is-entered {
@@ -3065,28 +3067,28 @@
 
     .hero-left-content .hero-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2.6rem, 3.8vw, 4.1rem);
+      font-size: clamp(2.8rem, 5.2vw, 4.7rem);
       line-height: 1.08;
       font-weight: 900;
-      letter-spacing: -1.2px;
+      letter-spacing: -1.4px;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
-      text-align: left;
+      margin: 0 auto 1.35rem;
+      text-align: center;
     }
     .hero-left-content .hero-subtitle {
-      max-width: 540px;
+      max-width: 660px;
       color: var(--text-muted);
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       line-height: 1.65;
-      margin-bottom: 2rem;
-      text-align: left;
+      margin: 0 auto 2.2rem;
+      text-align: center;
     }
     .hero-left-content .hero-cta-group {
       display: flex;
       align-items: center;
-      justify-content: flex-start;
-      gap: 1.1rem;
-      margin-bottom: 2.2rem;
+      justify-content: center;
+      gap: 1.15rem;
+      margin-bottom: 0;
       flex-wrap: wrap;
     }
 
@@ -4180,7 +4182,7 @@
 
       <!-- Split Layout Container -->
       <div class="hero-split-container">
-        <!-- Left Column: Hero Information & CTAs -->
+        <!-- Hero Centered Content & CTAs -->
         <div class="hero-left-content" id="heroLeftContent">
           <h1 class="hero-title">
             <span class="title-motion">BRINGING MOTION</span><br>
@@ -4198,74 +4200,6 @@
               Watch Projects
             </a>
             <a href="#contact" class="btn-secondary">Get In Touch</a>
-          </div>
-        </div>
-
-        <!-- Right Column: 3D Expensive SaaS Carousel Stack -->
-        <div class="hero-right-carousel" id="heroRightCarousel">
-          <!-- Ambient Glow Backdrop -->
-          <div class="saas-carousel-ambient-glow" id="saasAmbientGlow"></div>
-
-          <!-- 3D Perspective Stage -->
-          <div class="saas-3d-stage" id="saas3DStage">
-            <!-- Card 1: Ricky E-Commerce Breakdown -->
-            <div class="saas-card is-active" data-index="0" id="saasCard0">
-              <div class="saas-card-inner">
-                <div class="saas-card-notch">
-                  <button class="hero-sound-btn" aria-label="Toggle Sound" title="Sound Mute/Unmute">
-                    <svg class="icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-                    <svg class="icon-unmute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  </button>
-                </div>
-                <video class="saas-card-video" playsinline muted preload="metadata" src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792669363/shujoy-portfolio/wm98e2b0xhmhgshsq9hw.mp4"></video>
-                <div class="saas-card-timeline"><div class="saas-timeline-fill"></div></div>
-              </div>
-            </div>
-
-            <!-- Card 2: Showcase Reel 02 -->
-            <div class="saas-card is-right" data-index="1" id="saasCard1">
-              <div class="saas-card-inner">
-                <div class="saas-card-notch">
-                  <button class="hero-sound-btn" aria-label="Toggle Sound" title="Sound Mute/Unmute">
-                    <svg class="icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-                    <svg class="icon-unmute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  </button>
-                </div>
-                <video class="saas-card-video" playsinline muted preload="metadata" src="https://res.cloudinary.com/cloud-storage1/video/upload/v1793377569/Reel_Saas_v2_kukc8r.mp4"></video>
-                <div class="saas-card-timeline"><div class="saas-timeline-fill"></div></div>
-              </div>
-            </div>
-
-            <!-- Card 3: Showcase Reel 03 -->
-            <div class="saas-card is-left" data-index="2" id="saasCard2">
-              <div class="saas-card-inner">
-                <div class="saas-card-notch">
-                  <button class="hero-sound-btn" aria-label="Toggle Sound" title="Sound Mute/Unmute">
-                    <svg class="icon-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-                    <svg class="icon-unmute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-                  </button>
-                </div>
-                <video class="saas-card-video" playsinline muted preload="metadata" src="https://res.cloudinary.com/cloud-storage1/video/upload/v1793380010/Ai_sign_Up_form_motin_graphic_compressed_amemgx.mp4"></video>
-                <div class="saas-card-timeline"><div class="saas-timeline-fill"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- SaaS Carousel Navigation Controls -->
-          <div class="saas-nav-row">
-            <button class="saas-arrow-btn" id="saasPrevBtn" aria-label="Previous Showcase Reel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-            </button>
-
-            <div class="saas-dots-container" id="saasDots">
-              <button class="saas-dot active" data-index="0" aria-label="Go to Reel 1"></button>
-              <button class="saas-dot" data-index="1" aria-label="Go to Reel 2"></button>
-              <button class="saas-dot" data-index="2" aria-label="Go to Reel 3"></button>
-            </div>
-
-            <button class="saas-arrow-btn" id="saasNextBtn" aria-label="Next Showcase Reel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
           </div>
         </div>
       </div>
@@ -4300,8 +4234,23 @@
               </div>
             </div>
 
-            <!-- SaaS Video 2: Memosyne v2 -->
+            <!-- SaaS Video 2: Farhan Shujoy Showreel -->
             <div class="video-card is-landscape" data-index="1">
+              <div class="video-frame">
+                <video src="assets/farhan-shujoy-showreel.mp4" poster="assets/farhan-shujoy-showreel-poster.jpg" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SaaS Video 3: Memosyne v2 -->
+            <div class="video-card is-landscape" data-index="2">
               <div class="video-frame">
                 <video src="assets/memosyne-v2.mp4" poster="assets/memosyne-poster.jpg" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -4315,8 +4264,8 @@
               </div>
             </div>
 
-            <!-- SaaS Video 3: GhuriCommerce v2 -->
-            <div class="video-card is-landscape" data-index="2">
+            <!-- SaaS Video 4: GhuriCommerce v2 -->
+            <div class="video-card is-landscape" data-index="3">
               <div class="video-frame">
                 <video src="assets/ghuricommerce-v2.mp4" poster="assets/ghuricommerce-poster.jpg" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -4330,8 +4279,8 @@
               </div>
             </div>
 
-            <!-- SaaS Video 4: Debutify SaaS Explainer 60fps -->
-            <div class="video-card is-landscape" data-index="3">
+            <!-- SaaS Video 5: Debutify SaaS Explainer 60fps -->
+            <div class="video-card is-landscape" data-index="4">
               <div class="video-frame">
                 <video src="assets/debutify-saas-explainer-60fps.mp4" poster="assets/debutify-60fps-poster.jpg" playsinline muted preload="none"></video>
                 <div class="video-overlay-controls">
@@ -4345,8 +4294,8 @@
               </div>
             </div>
 
-            <!-- SaaS Video 5: Firefly AI Promo -->
-            <div class="video-card is-landscape" data-index="4">
+            <!-- SaaS Video 6: Firefly AI Promo -->
+            <div class="video-card is-landscape" data-index="5">
               <div class="video-frame">
                 <video src="assets/firefly-ai-promo.mp4" poster="assets/firefly-poster.jpg" playsinline muted preload="metadata"></video>
                 <div class="video-overlay-controls">
@@ -4835,6 +4784,78 @@
                   <span>DaVinci Resolve Grade</span>
                 </div>
                 <div class="card-tag">DaVinci Resolve</div>
+              </div>
+            </div>
+
+            <!-- Vertical 5 (Moved from Hero 1: Ricky E-Commerce Breakdown) -->
+            <div class="video-card is-portrait" data-category="vertical" data-index="8" style="display: none;">
+              <div class="video-frame">
+                <video src="https://res.cloudinary.com/cloud-storage1/video/upload/q_auto,f_auto/v1792669363/shujoy-portfolio/wm98e2b0xhmhgshsq9hw.mp4" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <span class="video-badge">Retention Edit</span>
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="center-play-trigger" title="Play / Pause">▶</div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="video-card-info">
+                <div>
+                  <h3>SaaS Retention Breakdown</h3>
+                  <span>Traffic vs Retention Cut</span>
+                </div>
+                <div class="card-tag">Debutify</div>
+              </div>
+            </div>
+
+            <!-- Vertical 6 (Moved from Hero 2: Showcase Reel 02) -->
+            <div class="video-card is-portrait" data-category="vertical" data-index="9" style="display: none;">
+              <div class="video-frame">
+                <video src="https://res.cloudinary.com/cloud-storage1/video/upload/v1793377569/Reel_Saas_v2_kukc8r.mp4" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <span class="video-badge">SaaS Reel</span>
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="center-play-trigger" title="Play / Pause">▶</div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="video-card-info">
+                <div>
+                  <h3>SaaS Showcase Motion Reel</h3>
+                  <span>Dynamic Motion Graphics</span>
+                </div>
+                <div class="card-tag">After Effects</div>
+              </div>
+            </div>
+
+            <!-- Vertical 7 (Moved from Hero 3: Showcase Reel 03) -->
+            <div class="video-card is-portrait" data-category="vertical" data-index="10" style="display: none;">
+              <div class="video-frame">
+                <video src="https://res.cloudinary.com/cloud-storage1/video/upload/v1793380010/Ai_sign_Up_form_motin_graphic_compressed_amemgx.mp4" playsinline muted preload="none"></video>
+                <div class="video-overlay-controls">
+                  <div class="top-controls">
+                    <span class="video-badge">UI Motion</span>
+                    <button class="sound-toggle-btn" aria-label="Toggle Audio">🔊 Unmute</button>
+                  </div>
+                  <div class="center-play-trigger" title="Play / Pause">▶</div>
+                  <div class="bottom-timeline-scrub">
+                    <div class="video-progress-bar"><div class="video-progress-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="video-card-info">
+                <div>
+                  <h3>AI Sign-Up Motion Graphic</h3>
+                  <span>Smooth UI Animation</span>
+                </div>
+                <div class="card-tag">UI Motion</div>
               </div>
             </div>
           </div>
